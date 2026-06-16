@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b02fb910452d24bc76c7229ecb0fa56e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+    <script>
+    window.addEventListener('message', function(e) {
+        if (!e.data || e.data.type !== 'flyTo') return;
+        var lat = e.data.lat, lon = e.data.lon;
+        if (typeof lat !== 'number' || typeof lon !== 'number') return;
+        var map = Object.values(window).find(function(v) {
+            return v && typeof v === 'object' && typeof v.flyTo === 'function' && v._container;
+        });
+        if (map) { map.flyTo([lat, lon], 17, {animate: true, duration: 0.8}); }
+    });
+    </script>
+    
+    
+    <div style="
+        position:fixed; bottom:40px; right:15px;
+        min-width:220px;
+        background:rgba(255,255,255,0.96);
+        border-radius:12px;
+        box-shadow:0 4px 16px rgba(0,0,0,0.18);
+        padding:14px 16px;
+        font-family:sans-serif;
+        z-index:1000;
+    ">
+      <div style="font-size:11px;color:#999;text-transform:uppercase;
+                  letter-spacing:.06em;margin-bottom:6px">夜間安全指數</div>
+      <div style="font-size:34px;font-weight:800;color:#27ae60;line-height:1">
+        100
+      </div>
+      <div style="font-size:13px;color:#27ae60;margin-bottom:12px">
+        非常安全 🟢
+      </div>
+      <hr style="border:none;border-top:1px solid #eee;margin:8px 0"/>
+      <div style="font-size:11px;color:#999;text-transform:uppercase;
+                  letter-spacing:.06em;margin-bottom:6px">路線選項</div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div style="width:28px;height:4px;background:#2980b9;border-radius:2px"></div><span style="font-size:12px">推薦路線 ⭐ &nbsp;1.6 分 / 1075.2 公尺</span></div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_b02fb910452d24bc76c7229ecb0fa56e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b02fb910452d24bc76c7229ecb0fa56e = L.map(
+                "map_b02fb910452d24bc76c7229ecb0fa56e",
+                {
+                    center: [25.04499155, 121.5062284],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_50157df9a3e97ed1df6e8fb10bc3bef7 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_50157df9a3e97ed1df6e8fb10bc3bef7.addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_31be5a8b7f8bf97c3457ddd95a008ffd = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043259, 121.508416], [25.04245, 121.508187], [25.04238, 121.508167], [25.042262, 121.508133], [25.042287, 121.508033], [25.042357, 121.507703], [25.042363, 121.507495], [25.042387, 121.507409], [25.042527, 121.506869], [25.042608, 121.506524], [25.042615, 121.506484], [25.042637, 121.506394], [25.042726, 121.506029], [25.042748, 121.505941], [25.042771, 121.505844], [25.042878, 121.505402], [25.042944, 121.505118], [25.043009, 121.504896], [25.04302, 121.504824], [25.043046, 121.504733], [25.043158, 121.504288]],
+                {"bubblingMouseEvents": true, "color": "#2980b9", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2980b9", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+        var popup_67d9dd833ef2d59e2f6dddf893c9639a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b3e2ccb96b1e48c4b976b93964980410 = $(`<div id="html_b3e2ccb96b1e48c4b976b93964980410" style="width: 100.0%; height: 100.0%;">         <div style="font-family:sans-serif;min-width:180px">           <b style="font-size:14px">推薦路線</b><br>           <span style="color:#555">🚶 步行時間：</span>           <b>1.6 分鐘</b><br>           <span style="color:#555">📏 距離：</span>           <b>1075.2 公尺</b>           <br><span style="color:#27ae60;font-size:12px">✅ 綜合推薦（時間＋安全）</span>         </div>         </div>`)[0];
+                popup_67d9dd833ef2d59e2f6dddf893c9639a.setContent(html_b3e2ccb96b1e48c4b976b93964980410);
+            
+        
+
+        poly_line_31be5a8b7f8bf97c3457ddd95a008ffd.bindPopup(popup_67d9dd833ef2d59e2f6dddf893c9639a)
+        ;
+
+        
+    
+    
+            poly_line_31be5a8b7f8bf97c3457ddd95a008ffd.bindTooltip(
+                `<div>
+                     推薦路線｜1.6 分鐘｜1075.2 公尺
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_304b5bed20ba7ea200109bb03ebf9c30 = L.marker(
+                [25.04683, 121.5081697],
+                {
+}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var icon_9c9784d838ff40129c31660a72f7fb12 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd7f7514b6c942c6e5659006bb826543 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4dac1dc14ac224341f4bbab0b252d133 = $(`<div id="html_4dac1dc14ac224341f4bbab0b252d133" style="width: 100.0%; height: 100.0%;"><b>🏠 起點</b><br>臺北市萬華區中華路一段66</div>`)[0];
+                popup_fd7f7514b6c942c6e5659006bb826543.setContent(html_4dac1dc14ac224341f4bbab0b252d133);
+            
+        
+
+        marker_304b5bed20ba7ea200109bb03ebf9c30.bindPopup(popup_fd7f7514b6c942c6e5659006bb826543)
+        ;
+
+        
+    
+    
+            marker_304b5bed20ba7ea200109bb03ebf9c30.bindTooltip(
+                `<div>
+                     🏠 起點
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_304b5bed20ba7ea200109bb03ebf9c30.setIcon(icon_9c9784d838ff40129c31660a72f7fb12);
+            
+    
+            var marker_f25207aa09c01a70bd224f2c3a873df4 = L.marker(
+                [25.0431531, 121.5042871],
+                {
+}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var icon_76272358c8124415db069907fc0e5ec6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dd722b88a2d24bf6f77092d6d8f5b012 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ae3fc4b1b88515efdcff45797f38fa20 = $(`<div id="html_ae3fc4b1b88515efdcff45797f38fa20" style="width: 100.0%; height: 100.0%;"><b>🎯 終點</b><br>臺北市萬華區成都路<br>🚶 步行時間：<b>1.6 分鐘</b><br>📏 距離：<b>1075.2 公尺</b></div>`)[0];
+                popup_dd722b88a2d24bf6f77092d6d8f5b012.setContent(html_ae3fc4b1b88515efdcff45797f38fa20);
+            
+        
+
+        marker_f25207aa09c01a70bd224f2c3a873df4.bindPopup(popup_dd722b88a2d24bf6f77092d6d8f5b012)
+        ;
+
+        
+    
+    
+            marker_f25207aa09c01a70bd224f2c3a873df4.bindTooltip(
+                `<div>
+                     🎯 終點
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f25207aa09c01a70bd224f2c3a873df4.setIcon(icon_76272358c8124415db069907fc0e5ec6);
+            
+    
+            var marker_cluster_6791ff3550cb314909080c00c5bbfa9c = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_e5a46469efe933474677300a0e9f58ba = L.marker(
+                [25.0450022, 121.5095471],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_f114957f6dcc22d1b72f2c5ef1d58072 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8fe872428cd3a56587cc4fbfe2429eec = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e054da4b04a64cfb73bbd04694f260b5 = $(`<div id="html_e054da4b04a64cfb73bbd04694f260b5" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.0 分鐘步行（400.5 公尺）</div>`)[0];
+                popup_8fe872428cd3a56587cc4fbfe2429eec.setContent(html_e054da4b04a64cfb73bbd04694f260b5);
+            
+        
+
+        marker_e5a46469efe933474677300a0e9f58ba.bindPopup(popup_8fe872428cd3a56587cc4fbfe2429eec)
+        ;
+
+        
+    
+    
+            marker_e5a46469efe933474677300a0e9f58ba.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e5a46469efe933474677300a0e9f58ba.setIcon(icon_f114957f6dcc22d1b72f2c5ef1d58072);
+            
+    
+            var marker_699fa75651011a1ec97b4b614a05238f = L.marker(
+                [25.0440458, 121.5074641],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_1c143398d7f40e979d15940ddc74e1db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_43cc2d5a6408285392cc6f631e42ff10 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c41ac5e75f1a172aa60fb2b7b85e23ec = $(`<div id="html_c41ac5e75f1a172aa60fb2b7b85e23ec" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.6 分鐘步行（618.8 公尺）</div>`)[0];
+                popup_43cc2d5a6408285392cc6f631e42ff10.setContent(html_c41ac5e75f1a172aa60fb2b7b85e23ec);
+            
+        
+
+        marker_699fa75651011a1ec97b4b614a05238f.bindPopup(popup_43cc2d5a6408285392cc6f631e42ff10)
+        ;
+
+        
+    
+    
+            marker_699fa75651011a1ec97b4b614a05238f.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_699fa75651011a1ec97b4b614a05238f.setIcon(icon_1c143398d7f40e979d15940ddc74e1db);
+            
+    
+            var marker_0bbbfc27c60cca18ca13d8dd122fc843 = L.marker(
+                [25.044735, 121.5071439],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_ca45868c9c7cd30e72636158f8c26460 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d5510f5d2478ca5158396f9827e51dbb = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e2cfd024006a37183a4b9268a7101229 = $(`<div id="html_e2cfd024006a37183a4b9268a7101229" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.8 分鐘步行（487.1 公尺）</div>`)[0];
+                popup_d5510f5d2478ca5158396f9827e51dbb.setContent(html_e2cfd024006a37183a4b9268a7101229);
+            
+        
+
+        marker_0bbbfc27c60cca18ca13d8dd122fc843.bindPopup(popup_d5510f5d2478ca5158396f9827e51dbb)
+        ;
+
+        
+    
+    
+            marker_0bbbfc27c60cca18ca13d8dd122fc843.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0bbbfc27c60cca18ca13d8dd122fc843.setIcon(icon_ca45868c9c7cd30e72636158f8c26460);
+            
+    
+            var marker_6d025fe56adc5e6c51fb99f57dfbd154 = L.marker(
+                [25.0453176, 121.5039864],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_f0bce4e2c07116c6a772d6a457a65a97 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_665579809643bb3f1c593ea259323eea = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b069f7554f6235d2015ab9f58a11e5f1 = $(`<div id="html_b069f7554f6235d2015ab9f58a11e5f1" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 2.9 分鐘步行（682.6 公尺）</div>`)[0];
+                popup_665579809643bb3f1c593ea259323eea.setContent(html_b069f7554f6235d2015ab9f58a11e5f1);
+            
+        
+
+        marker_6d025fe56adc5e6c51fb99f57dfbd154.bindPopup(popup_665579809643bb3f1c593ea259323eea)
+        ;
+
+        
+    
+    
+            marker_6d025fe56adc5e6c51fb99f57dfbd154.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6d025fe56adc5e6c51fb99f57dfbd154.setIcon(icon_f0bce4e2c07116c6a772d6a457a65a97);
+            
+    
+            var marker_7b30c51ee244495b9a2f02f2c4cf3e1c = L.marker(
+                [25.0434734, 121.5073545],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_ca475e58e84aa28af23db5cc3311a287 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d1b05980196c80e98f15229a341bcfc = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_330d0230dce868012d1134d956059b74 = $(`<div id="html_330d0230dce868012d1134d956059b74" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 2.1 分鐘步行（882.7 公尺）</div>`)[0];
+                popup_2d1b05980196c80e98f15229a341bcfc.setContent(html_330d0230dce868012d1134d956059b74);
+            
+        
+
+        marker_7b30c51ee244495b9a2f02f2c4cf3e1c.bindPopup(popup_2d1b05980196c80e98f15229a341bcfc)
+        ;
+
+        
+    
+    
+            marker_7b30c51ee244495b9a2f02f2c4cf3e1c.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7b30c51ee244495b9a2f02f2c4cf3e1c.setIcon(icon_ca475e58e84aa28af23db5cc3311a287);
+            
+    
+            var marker_1f9fe356e154099f8f7b2f60e9fdd33a = L.marker(
+                [25.0464593, 121.5068402],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_bd28b4c3ef3cdd177ab1205c0b25d273 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f0f629fec7708e9eff5a4febd9a5cc3a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_361161133b7d92ecb153a7ad9fe4638c = $(`<div id="html_361161133b7d92ecb153a7ad9fe4638c" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 0.8 分鐘步行（236.3 公尺）</div>`)[0];
+                popup_f0f629fec7708e9eff5a4febd9a5cc3a.setContent(html_361161133b7d92ecb153a7ad9fe4638c);
+            
+        
+
+        marker_1f9fe356e154099f8f7b2f60e9fdd33a.bindPopup(popup_f0f629fec7708e9eff5a4febd9a5cc3a)
+        ;
+
+        
+    
+    
+            marker_1f9fe356e154099f8f7b2f60e9fdd33a.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1f9fe356e154099f8f7b2f60e9fdd33a.setIcon(icon_bd28b4c3ef3cdd177ab1205c0b25d273);
+            
+    
+            var marker_c20a32c06519cc1fdc01b3a628e42cc8 = L.marker(
+                [25.0461821, 121.5051241],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_131fc8c3a55fe43887610f48b2e0469b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_162d3e6f539590546c4a014c147133ca = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a5b6b77ca40343f236f1563860d2d443 = $(`<div id="html_a5b6b77ca40343f236f1563860d2d443" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.9 分鐘步行（536.1 公尺）</div>`)[0];
+                popup_162d3e6f539590546c4a014c147133ca.setContent(html_a5b6b77ca40343f236f1563860d2d443);
+            
+        
+
+        marker_c20a32c06519cc1fdc01b3a628e42cc8.bindPopup(popup_162d3e6f539590546c4a014c147133ca)
+        ;
+
+        
+    
+    
+            marker_c20a32c06519cc1fdc01b3a628e42cc8.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c20a32c06519cc1fdc01b3a628e42cc8.setIcon(icon_131fc8c3a55fe43887610f48b2e0469b);
+            
+    
+            var marker_6b315aa179639d2f5a14cde3fba0c65d = L.marker(
+                [25.0451068, 121.5049834],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_b964daafe726d90ce036aea4c9128182 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_39fe4f74650602ace2f5a07645005b42 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_4c816824db2c149d8fcbd821ebb8d3c2 = $(`<div id="html_4c816824db2c149d8fcbd821ebb8d3c2" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 2.2 分鐘步行（579.4 公尺）</div>`)[0];
+                popup_39fe4f74650602ace2f5a07645005b42.setContent(html_4c816824db2c149d8fcbd821ebb8d3c2);
+            
+        
+
+        marker_6b315aa179639d2f5a14cde3fba0c65d.bindPopup(popup_39fe4f74650602ace2f5a07645005b42)
+        ;
+
+        
+    
+    
+            marker_6b315aa179639d2f5a14cde3fba0c65d.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6b315aa179639d2f5a14cde3fba0c65d.setIcon(icon_b964daafe726d90ce036aea4c9128182);
+            
+    
+            var marker_7c810635febff3d28ee0156ae2ee16de = L.marker(
+                [25.0434468, 121.5062557],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_20d44a8aa75dc8dbac21a5da0b3d1c73 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_15a7d98e3a5df4f8eef701ebf5a6d426 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_61efb099585629ae76d09e80a0d73c0e = $(`<div id="html_61efb099585629ae76d09e80a0d73c0e" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 1.6 分鐘步行（573.3 公尺）</div>`)[0];
+                popup_15a7d98e3a5df4f8eef701ebf5a6d426.setContent(html_61efb099585629ae76d09e80a0d73c0e);
+            
+        
+
+        marker_7c810635febff3d28ee0156ae2ee16de.bindPopup(popup_15a7d98e3a5df4f8eef701ebf5a6d426)
+        ;
+
+        
+    
+    
+            marker_7c810635febff3d28ee0156ae2ee16de.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7c810635febff3d28ee0156ae2ee16de.setIcon(icon_20d44a8aa75dc8dbac21a5da0b3d1c73);
+            
+    
+            var marker_9fde2aa18c9f2f9758227535b6cea3ca = L.marker(
+                [25.0471528, 121.5126387],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_445fffd655d2455e9631241b5de75ac3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_21e9f57b008c6ac9594f46cc914af44f = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_3bd973801782ea3580983745617d6562 = $(`<div id="html_3bd973801782ea3580983745617d6562" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 2.5 分鐘步行（1257.6 公尺）</div>`)[0];
+                popup_21e9f57b008c6ac9594f46cc914af44f.setContent(html_3bd973801782ea3580983745617d6562);
+            
+        
+
+        marker_9fde2aa18c9f2f9758227535b6cea3ca.bindPopup(popup_21e9f57b008c6ac9594f46cc914af44f)
+        ;
+
+        
+    
+    
+            marker_9fde2aa18c9f2f9758227535b6cea3ca.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9fde2aa18c9f2f9758227535b6cea3ca.setIcon(icon_445fffd655d2455e9631241b5de75ac3);
+            
+    
+            var marker_5718c1cbe9351810ed9614e764f64533 = L.marker(
+                [25.0455477, 121.5068589],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_7ff87e41d1e7c34c5a5d8b623e2316be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a15a490aedf9a1c58579b591ea9386fa = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2baae593d30d158d30a79f41154bc610 = $(`<div id="html_2baae593d30d158d30a79f41154bc610" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.1 分鐘步行（333 公尺）</div>`)[0];
+                popup_a15a490aedf9a1c58579b591ea9386fa.setContent(html_2baae593d30d158d30a79f41154bc610);
+            
+        
+
+        marker_5718c1cbe9351810ed9614e764f64533.bindPopup(popup_a15a490aedf9a1c58579b591ea9386fa)
+        ;
+
+        
+    
+    
+            marker_5718c1cbe9351810ed9614e764f64533.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5718c1cbe9351810ed9614e764f64533.setIcon(icon_7ff87e41d1e7c34c5a5d8b623e2316be);
+            
+    
+            var marker_d30f356c67443f0cd2c25dd0c2dcb154 = L.marker(
+                [25.0455127, 121.506477],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_672e3d0d526954981c52409e15c85005 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cb43fa75792d3411acd201e128e577f6 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_8caa9df7155d6bcd3eb071e31c79a264 = $(`<div id="html_8caa9df7155d6bcd3eb071e31c79a264" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>萊爾富<br>🚶 1.0 分鐘步行（346.2 公尺）</div>`)[0];
+                popup_cb43fa75792d3411acd201e128e577f6.setContent(html_8caa9df7155d6bcd3eb071e31c79a264);
+            
+        
+
+        marker_d30f356c67443f0cd2c25dd0c2dcb154.bindPopup(popup_cb43fa75792d3411acd201e128e577f6)
+        ;
+
+        
+    
+    
+            marker_d30f356c67443f0cd2c25dd0c2dcb154.bindTooltip(
+                `<div>
+                     🏪 便利商店 萊爾富
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d30f356c67443f0cd2c25dd0c2dcb154.setIcon(icon_672e3d0d526954981c52409e15c85005);
+            
+    
+            var marker_dff3141497934f4fa77cf467742b8e76 = L.marker(
+                [25.0450377, 121.5102753],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_a32507abf25f576af76004f56ee52983 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ff87c00b98459d07dd486cc50faa097b = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c35ddca454092ea8087622514f4164cd = $(`<div id="html_c35ddca454092ea8087622514f4164cd" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 1.2 分鐘步行（473.9 公尺）</div>`)[0];
+                popup_ff87c00b98459d07dd486cc50faa097b.setContent(html_c35ddca454092ea8087622514f4164cd);
+            
+        
+
+        marker_dff3141497934f4fa77cf467742b8e76.bindPopup(popup_ff87c00b98459d07dd486cc50faa097b)
+        ;
+
+        
+    
+    
+            marker_dff3141497934f4fa77cf467742b8e76.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dff3141497934f4fa77cf467742b8e76.setIcon(icon_a32507abf25f576af76004f56ee52983);
+            
+    
+            var marker_178b3c1b45e19712efa9c9094c17a99f = L.marker(
+                [25.0452925, 121.5079433],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_5fb62d327ae11b82ea714793a2259bb7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_527bb80f0307a61eee9fa33907d2394b = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_86bb1d426f6004be70df7a452c0274d9 = $(`<div id="html_86bb1d426f6004be70df7a452c0274d9" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 1.4 分鐘步行（481.4 公尺）</div>`)[0];
+                popup_527bb80f0307a61eee9fa33907d2394b.setContent(html_86bb1d426f6004be70df7a452c0274d9);
+            
+        
+
+        marker_178b3c1b45e19712efa9c9094c17a99f.bindPopup(popup_527bb80f0307a61eee9fa33907d2394b)
+        ;
+
+        
+    
+    
+            marker_178b3c1b45e19712efa9c9094c17a99f.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_178b3c1b45e19712efa9c9094c17a99f.setIcon(icon_5fb62d327ae11b82ea714793a2259bb7);
+            
+    
+            var marker_0637db489f3385283aa3b792a8e3b41c = L.marker(
+                [25.0443848, 121.5058734],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_7058d027cd0c0fb2a0b5fb4fe6770b92 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f0996ee457820afff72f877d53ab7486 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_eab38cd7e9764d444d18c228e1ce4048 = $(`<div id="html_eab38cd7e9764d444d18c228e1ce4048" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.6 分鐘步行（537.1 公尺）</div>`)[0];
+                popup_f0996ee457820afff72f877d53ab7486.setContent(html_eab38cd7e9764d444d18c228e1ce4048);
+            
+        
+
+        marker_0637db489f3385283aa3b792a8e3b41c.bindPopup(popup_f0996ee457820afff72f877d53ab7486)
+        ;
+
+        
+    
+    
+            marker_0637db489f3385283aa3b792a8e3b41c.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0637db489f3385283aa3b792a8e3b41c.setIcon(icon_7058d027cd0c0fb2a0b5fb4fe6770b92);
+            
+    
+            var marker_452febb8babae6f9735d7cf280e5cfed = L.marker(
+                [25.0449383, 121.5052874],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_e337500f6e8ca81c7703dcf2ab002c0b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_86e4507df5486cbfffb02dc32844cdf7 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_7b744a68b8afeb08321ad1de7e363513 = $(`<div id="html_7b744a68b8afeb08321ad1de7e363513" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 2.1 分鐘步行（1236.4 公尺）</div>`)[0];
+                popup_86e4507df5486cbfffb02dc32844cdf7.setContent(html_7b744a68b8afeb08321ad1de7e363513);
+            
+        
+
+        marker_452febb8babae6f9735d7cf280e5cfed.bindPopup(popup_86e4507df5486cbfffb02dc32844cdf7)
+        ;
+
+        
+    
+    
+            marker_452febb8babae6f9735d7cf280e5cfed.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_452febb8babae6f9735d7cf280e5cfed.setIcon(icon_e337500f6e8ca81c7703dcf2ab002c0b);
+            
+    
+            var marker_c31b35ad8d926e6fab1d1c00ae758730 = L.marker(
+                [25.044894, 121.5105362],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_c6d283eece3a524e13efbcb4bbe19435 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_844d907adcc4cfb45e83636af8f1fcae = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_694510b617478bb3b5c1ada07da9c099 = $(`<div id="html_694510b617478bb3b5c1ada07da9c099" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.4 分鐘步行（521.5 公尺）</div>`)[0];
+                popup_844d907adcc4cfb45e83636af8f1fcae.setContent(html_694510b617478bb3b5c1ada07da9c099);
+            
+        
+
+        marker_c31b35ad8d926e6fab1d1c00ae758730.bindPopup(popup_844d907adcc4cfb45e83636af8f1fcae)
+        ;
+
+        
+    
+    
+            marker_c31b35ad8d926e6fab1d1c00ae758730.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c31b35ad8d926e6fab1d1c00ae758730.setIcon(icon_c6d283eece3a524e13efbcb4bbe19435);
+            
+    
+            var marker_478ac799635f5fa21bc3114a707e0253 = L.marker(
+                [25.045071, 121.512226],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_0218355788be3047e285d069379e9519 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e1ab0738ed43cd433fef275ee96d55cd = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_6e4b77504dcd61513ac3841dd9a1a17d = $(`<div id="html_6e4b77504dcd61513ac3841dd9a1a17d" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.8 分鐘步行（684.9 公尺）</div>`)[0];
+                popup_e1ab0738ed43cd433fef275ee96d55cd.setContent(html_6e4b77504dcd61513ac3841dd9a1a17d);
+            
+        
+
+        marker_478ac799635f5fa21bc3114a707e0253.bindPopup(popup_e1ab0738ed43cd433fef275ee96d55cd)
+        ;
+
+        
+    
+    
+            marker_478ac799635f5fa21bc3114a707e0253.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_478ac799635f5fa21bc3114a707e0253.setIcon(icon_0218355788be3047e285d069379e9519);
+            
+    
+            var marker_bfb1003f120b3c95c3de9fa1adc7bd81 = L.marker(
+                [25.045873, 121.5122028],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_c5a298369a5b3c674c040c8f9e5fc6be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_928e2c45ba52442af261342e0cba3abc = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a5ebfbd1ae3c46100ccaae26b2c80857 = $(`<div id="html_a5ebfbd1ae3c46100ccaae26b2c80857" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.6 分鐘步行（859.6 公尺）</div>`)[0];
+                popup_928e2c45ba52442af261342e0cba3abc.setContent(html_a5ebfbd1ae3c46100ccaae26b2c80857);
+            
+        
+
+        marker_bfb1003f120b3c95c3de9fa1adc7bd81.bindPopup(popup_928e2c45ba52442af261342e0cba3abc)
+        ;
+
+        
+    
+    
+            marker_bfb1003f120b3c95c3de9fa1adc7bd81.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bfb1003f120b3c95c3de9fa1adc7bd81.setIcon(icon_c5a298369a5b3c674c040c8f9e5fc6be);
+            
+    
+            var marker_4ff9557502c929973f29d78c6cf3a94d = L.marker(
+                [25.0470215, 121.5047641],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_dfcc4c0fbe4874e960365b83741d0341 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ee176eb87ca85139e63a4018b1802288 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_6140c549de8eb31b0ed6aa997cf6fefe = $(`<div id="html_6140c549de8eb31b0ed6aa997cf6fefe" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>OK超商<br>🚶 1.3 分鐘步行（454.8 公尺）</div>`)[0];
+                popup_ee176eb87ca85139e63a4018b1802288.setContent(html_6140c549de8eb31b0ed6aa997cf6fefe);
+            
+        
+
+        marker_4ff9557502c929973f29d78c6cf3a94d.bindPopup(popup_ee176eb87ca85139e63a4018b1802288)
+        ;
+
+        
+    
+    
+            marker_4ff9557502c929973f29d78c6cf3a94d.bindTooltip(
+                `<div>
+                     🏪 便利商店 OK超商
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4ff9557502c929973f29d78c6cf3a94d.setIcon(icon_dfcc4c0fbe4874e960365b83741d0341);
+            
+    
+            var marker_a03d9f6eb85e490d718756d633da77ef = L.marker(
+                [25.0470824, 121.5059274],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_0d666685522d7ebbcc8f56a1ad7c4c25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_34149c35d056705e41e9c60239342e67 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_1ebf98d2c060a7ed405a44c2708d4588 = $(`<div id="html_1ebf98d2c060a7ed405a44c2708d4588" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.1 分鐘步行（366.6 公尺）</div>`)[0];
+                popup_34149c35d056705e41e9c60239342e67.setContent(html_1ebf98d2c060a7ed405a44c2708d4588);
+            
+        
+
+        marker_a03d9f6eb85e490d718756d633da77ef.bindPopup(popup_34149c35d056705e41e9c60239342e67)
+        ;
+
+        
+    
+    
+            marker_a03d9f6eb85e490d718756d633da77ef.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a03d9f6eb85e490d718756d633da77ef.setIcon(icon_0d666685522d7ebbcc8f56a1ad7c4c25);
+            
+    
+            var marker_44264135e2989172c9887e7421987d90 = L.marker(
+                [25.0461032, 121.5078364],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_18ff7f101b3d408fc72e6baaecad30d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0b1628adafd1cab4da684d599ebb40d2 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_f01f346250cda9c8ba905c453d527b0d = $(`<div id="html_f01f346250cda9c8ba905c453d527b0d" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>蝦皮店到店<br>🚶 1.0 分鐘步行（390 公尺）</div>`)[0];
+                popup_0b1628adafd1cab4da684d599ebb40d2.setContent(html_f01f346250cda9c8ba905c453d527b0d);
+            
+        
+
+        marker_44264135e2989172c9887e7421987d90.bindPopup(popup_0b1628adafd1cab4da684d599ebb40d2)
+        ;
+
+        
+    
+    
+            marker_44264135e2989172c9887e7421987d90.bindTooltip(
+                `<div>
+                     🏪 便利商店 蝦皮店到店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_44264135e2989172c9887e7421987d90.setIcon(icon_18ff7f101b3d408fc72e6baaecad30d3);
+            
+    
+            var marker_6f9d3e10f5f3e6d1ed145537c8bf36a6 = L.marker(
+                [25.0440136, 121.5063662],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_39541ebe17107720fd506e0b0f6669e5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1e7edcf09eb9647002a1d8ef14b00b8f = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_cb5838fe9cfff591556ce6367b429816 = $(`<div id="html_cb5838fe9cfff591556ce6367b429816" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>7-Eleven<br>🚶 1.4 分鐘步行（509.6 公尺）</div>`)[0];
+                popup_1e7edcf09eb9647002a1d8ef14b00b8f.setContent(html_cb5838fe9cfff591556ce6367b429816);
+            
+        
+
+        marker_6f9d3e10f5f3e6d1ed145537c8bf36a6.bindPopup(popup_1e7edcf09eb9647002a1d8ef14b00b8f)
+        ;
+
+        
+    
+    
+            marker_6f9d3e10f5f3e6d1ed145537c8bf36a6.bindTooltip(
+                `<div>
+                     🏪 便利商店 7-Eleven
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6f9d3e10f5f3e6d1ed145537c8bf36a6.setIcon(icon_39541ebe17107720fd506e0b0f6669e5);
+            
+    
+            var marker_6566743ec6082661277a9f44b193e4f1 = L.marker(
+                [25.0460729, 121.505472],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_bb8ce9927de4847e38862b16e6bb3943 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_37610f1111667d2c6b1b238a6b14afd0 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_5fe8add1e882c55256e22bf8a715e321 = $(`<div id="html_5fe8add1e882c55256e22bf8a715e321" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 1.9 分鐘步行（573.1 公尺）</div>`)[0];
+                popup_37610f1111667d2c6b1b238a6b14afd0.setContent(html_5fe8add1e882c55256e22bf8a715e321);
+            
+        
+
+        marker_6566743ec6082661277a9f44b193e4f1.bindPopup(popup_37610f1111667d2c6b1b238a6b14afd0)
+        ;
+
+        
+    
+    
+            marker_6566743ec6082661277a9f44b193e4f1.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6566743ec6082661277a9f44b193e4f1.setIcon(icon_bb8ce9927de4847e38862b16e6bb3943);
+            
+    
+            var marker_66593d93b888eb3eed02e628613a0bd2 = L.marker(
+                [25.044188, 121.5116561],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_0cdb29a03126a90e34f08559d32ccc9e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0b2f0c18ba82919d69971757b93f71ef = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_22c24c02a1594e68874f1e3d03e1826f = $(`<div id="html_22c24c02a1594e68874f1e3d03e1826f" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 2.0 分鐘步行（1126.2 公尺）</div>`)[0];
+                popup_0b2f0c18ba82919d69971757b93f71ef.setContent(html_22c24c02a1594e68874f1e3d03e1826f);
+            
+        
+
+        marker_66593d93b888eb3eed02e628613a0bd2.bindPopup(popup_0b2f0c18ba82919d69971757b93f71ef)
+        ;
+
+        
+    
+    
+            marker_66593d93b888eb3eed02e628613a0bd2.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_66593d93b888eb3eed02e628613a0bd2.setIcon(icon_0cdb29a03126a90e34f08559d32ccc9e);
+            
+    
+            var marker_5d11791f5ba1463929e68308277685bd = L.marker(
+                [25.0476299, 121.5074754],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_9f8875d8b4cedac041190604f74bad2f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_19583bf04b94a364774f5fb12a9a9c81 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_6606a0d8e598db82e06bbfe2da215f08 = $(`<div id="html_6606a0d8e598db82e06bbfe2da215f08" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>全家便利商店<br>🚶 0.2 分鐘步行（90.1 公尺）</div>`)[0];
+                popup_19583bf04b94a364774f5fb12a9a9c81.setContent(html_6606a0d8e598db82e06bbfe2da215f08);
+            
+        
+
+        marker_5d11791f5ba1463929e68308277685bd.bindPopup(popup_19583bf04b94a364774f5fb12a9a9c81)
+        ;
+
+        
+    
+    
+            marker_5d11791f5ba1463929e68308277685bd.bindTooltip(
+                `<div>
+                     🏪 便利商店 全家便利商店
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d11791f5ba1463929e68308277685bd.setIcon(icon_9f8875d8b4cedac041190604f74bad2f);
+            
+    
+            var marker_212732a9414eb8731f9b5159ac821567 = L.marker(
+                [25.0442041, 121.5112329],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_5a620116c3b264b5fb7899ae6c6ce4bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d72a3dd31f947cab1eacf42b0b738bff = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_bd52f2aa44457ae74d2763df6a44fad3 = $(`<div id="html_bd52f2aa44457ae74d2763df6a44fad3" style="width: 100.0%; height: 100.0%;"><b>🏪 便利商店</b><br>萊爾富<br>🚶 2.1 分鐘步行（1168.6 公尺）</div>`)[0];
+                popup_d72a3dd31f947cab1eacf42b0b738bff.setContent(html_bd52f2aa44457ae74d2763df6a44fad3);
+            
+        
+
+        marker_212732a9414eb8731f9b5159ac821567.bindPopup(popup_d72a3dd31f947cab1eacf42b0b738bff)
+        ;
+
+        
+    
+    
+            marker_212732a9414eb8731f9b5159ac821567.bindTooltip(
+                `<div>
+                     🏪 便利商店 萊爾富
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_212732a9414eb8731f9b5159ac821567.setIcon(icon_5a620116c3b264b5fb7899ae6c6ce4bd);
+            
+    
+            var marker_d4b0e6b51baed1101193ae0aa278e02b = L.marker(
+                [25.0451359, 121.5053477],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_f4d6b6b81b7800e706ab03d67f8f9f0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_13a46d92a5514b1ccad7574fc9ece5d6 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_6461b23bd6f18cf95a6beaa75c0e8334 = $(`<div id="html_6461b23bd6f18cf95a6beaa75c0e8334" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>札幌藥妝<br>🚶 2.0 分鐘步行（544.5 公尺）</div>`)[0];
+                popup_13a46d92a5514b1ccad7574fc9ece5d6.setContent(html_6461b23bd6f18cf95a6beaa75c0e8334);
+            
+        
+
+        marker_d4b0e6b51baed1101193ae0aa278e02b.bindPopup(popup_13a46d92a5514b1ccad7574fc9ece5d6)
+        ;
+
+        
+    
+    
+            marker_d4b0e6b51baed1101193ae0aa278e02b.bindTooltip(
+                `<div>
+                     💊 藥局 札幌藥妝
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d4b0e6b51baed1101193ae0aa278e02b.setIcon(icon_f4d6b6b81b7800e706ab03d67f8f9f0a);
+            
+    
+            var marker_6f7e717f0444a63e27d25eb388b981ea = L.marker(
+                [25.0504022, 121.510696],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_70139839e56ca1d8c99debb0a1e27085 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_96af4f51c0a79751960a331affc702f9 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_cd845aea7a877fd07515dbff4588da72 = $(`<div id="html_cd845aea7a877fd07515dbff4588da72" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>杏一<br>🚶 1.2 分鐘步行（551.7 公尺）</div>`)[0];
+                popup_96af4f51c0a79751960a331affc702f9.setContent(html_cd845aea7a877fd07515dbff4588da72);
+            
+        
+
+        marker_6f7e717f0444a63e27d25eb388b981ea.bindPopup(popup_96af4f51c0a79751960a331affc702f9)
+        ;
+
+        
+    
+    
+            marker_6f7e717f0444a63e27d25eb388b981ea.bindTooltip(
+                `<div>
+                     💊 藥局 杏一
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6f7e717f0444a63e27d25eb388b981ea.setIcon(icon_70139839e56ca1d8c99debb0a1e27085);
+            
+    
+            var marker_f39a71d35a1ccc9028c5dde8b02062d2 = L.marker(
+                [25.044727, 121.5044104],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_5fae36eb6200799068a1ba25a26a8630 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4fdce76ebddc2367b5889390fbcd08a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e2e28adf396a513f5cdc3870af168f85 = $(`<div id="html_e2e28adf396a513f5cdc3870af168f85" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>昆明藥局<br>🚶 2.6 分鐘步行（1306.1 公尺）</div>`)[0];
+                popup_a4fdce76ebddc2367b5889390fbcd08a.setContent(html_e2e28adf396a513f5cdc3870af168f85);
+            
+        
+
+        marker_f39a71d35a1ccc9028c5dde8b02062d2.bindPopup(popup_a4fdce76ebddc2367b5889390fbcd08a)
+        ;
+
+        
+    
+    
+            marker_f39a71d35a1ccc9028c5dde8b02062d2.bindTooltip(
+                `<div>
+                     💊 藥局 昆明藥局
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f39a71d35a1ccc9028c5dde8b02062d2.setIcon(icon_5fae36eb6200799068a1ba25a26a8630);
+            
+    
+            var marker_270aca263c0b239040f49e8191e3db28 = L.marker(
+                [25.0452182, 121.504431],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_1e6b2bdba68c18928373ee5726671e7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3aadbf73afeae915539918ff43db7e97 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_dfadb5c071efd80bbfb2a7adf83c94cc = $(`<div id="html_dfadb5c071efd80bbfb2a7adf83c94cc" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>鄭克明漢方生活<br>🚶 2.6 分鐘步行（636.3 公尺）</div>`)[0];
+                popup_3aadbf73afeae915539918ff43db7e97.setContent(html_dfadb5c071efd80bbfb2a7adf83c94cc);
+            
+        
+
+        marker_270aca263c0b239040f49e8191e3db28.bindPopup(popup_3aadbf73afeae915539918ff43db7e97)
+        ;
+
+        
+    
+    
+            marker_270aca263c0b239040f49e8191e3db28.bindTooltip(
+                `<div>
+                     💊 藥局 鄭克明漢方生活
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_270aca263c0b239040f49e8191e3db28.setIcon(icon_1e6b2bdba68c18928373ee5726671e7b);
+            
+    
+            var marker_fbf2545faa45d505746a137f28d4c1f8 = L.marker(
+                [25.0459021, 121.50608],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_4819aac17131670e394da5982c4be46f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d11b6a9b7b8c60989d23a2746c733c5 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c6c8e8dd5a10c3ab044e749fbdea845e = $(`<div id="html_c6c8e8dd5a10c3ab044e749fbdea845e" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>六福藥局<br>🚶 2.1 分鐘步行（637.6 公尺）</div>`)[0];
+                popup_7d11b6a9b7b8c60989d23a2746c733c5.setContent(html_c6c8e8dd5a10c3ab044e749fbdea845e);
+            
+        
+
+        marker_fbf2545faa45d505746a137f28d4c1f8.bindPopup(popup_7d11b6a9b7b8c60989d23a2746c733c5)
+        ;
+
+        
+    
+    
+            marker_fbf2545faa45d505746a137f28d4c1f8.bindTooltip(
+                `<div>
+                     💊 藥局 六福藥局
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fbf2545faa45d505746a137f28d4c1f8.setIcon(icon_4819aac17131670e394da5982c4be46f);
+            
+    
+            var marker_0a0eee18f340f4ad925cd01b1806ace9 = L.marker(
+                [25.0458759, 121.5101531],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_fad62d70ce8070ab230e5da743d7a018 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2f8bb99143aef5f39d3adad3795e9c41 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_53cec66c1ed5f4276b1b1b90cd341c2a = $(`<div id="html_53cec66c1ed5f4276b1b1b90cd341c2a" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>泰生堂參藥行<br>🚶 1.5 分鐘步行（537.4 公尺）</div>`)[0];
+                popup_2f8bb99143aef5f39d3adad3795e9c41.setContent(html_53cec66c1ed5f4276b1b1b90cd341c2a);
+            
+        
+
+        marker_0a0eee18f340f4ad925cd01b1806ace9.bindPopup(popup_2f8bb99143aef5f39d3adad3795e9c41)
+        ;
+
+        
+    
+    
+            marker_0a0eee18f340f4ad925cd01b1806ace9.bindTooltip(
+                `<div>
+                     💊 藥局 泰生堂參藥行
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0a0eee18f340f4ad925cd01b1806ace9.setIcon(icon_fad62d70ce8070ab230e5da743d7a018);
+            
+    
+            var marker_ce8deb1c670ac61adbc3d78f4783382d = L.marker(
+                [25.044159, 121.5121216],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_698e9b9dcee980e449888e298cc87df5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4b0af7db998469827d0db84a45b0e8e1 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b6458e1cd3e212e2249b108b712de452 = $(`<div id="html_b6458e1cd3e212e2249b108b712de452" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>建祥武昌藥局<br>🚶 2.0 分鐘步行（1079.1 公尺）</div>`)[0];
+                popup_4b0af7db998469827d0db84a45b0e8e1.setContent(html_b6458e1cd3e212e2249b108b712de452);
+            
+        
+
+        marker_ce8deb1c670ac61adbc3d78f4783382d.bindPopup(popup_4b0af7db998469827d0db84a45b0e8e1)
+        ;
+
+        
+    
+    
+            marker_ce8deb1c670ac61adbc3d78f4783382d.bindTooltip(
+                `<div>
+                     💊 藥局 建祥武昌藥局
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce8deb1c670ac61adbc3d78f4783382d.setIcon(icon_698e9b9dcee980e449888e298cc87df5);
+            
+    
+            var marker_7a55655bf6e6ebff8821c48fc0098adf = L.marker(
+                [25.0464231, 121.5105326],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_9d05f428bb32eed7dca20e3f514feb1d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_998f39302598b0a4e6e152b86d51f168 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e71e110985f2df9aae74fd4f3e1ea267 = $(`<div id="html_e71e110985f2df9aae74fd4f3e1ea267" style="width: 100.0%; height: 100.0%;"><b>💊 藥局</b><br>大盛藥局<br>🚶 1.4 分鐘步行（460.9 公尺）</div>`)[0];
+                popup_998f39302598b0a4e6e152b86d51f168.setContent(html_e71e110985f2df9aae74fd4f3e1ea267);
+            
+        
+
+        marker_7a55655bf6e6ebff8821c48fc0098adf.bindPopup(popup_998f39302598b0a4e6e152b86d51f168)
+        ;
+
+        
+    
+    
+            marker_7a55655bf6e6ebff8821c48fc0098adf.bindTooltip(
+                `<div>
+                     💊 藥局 大盛藥局
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7a55655bf6e6ebff8821c48fc0098adf.setIcon(icon_9d05f428bb32eed7dca20e3f514feb1d);
+            
+    
+            var marker_a36a24a644b10f6167eef4a2a210ef85 = L.marker(
+                [25.0441634, 121.511998],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_3b77962f586434849f0c946126343512 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_294c51411c11a64328bd573304125dcf = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a86c51b14c6e49e11bf3d8ee8791f70f = $(`<div id="html_a86c51b14c6e49e11bf3d8ee8791f70f" style="width: 100.0%; height: 100.0%;"><b>🏥 醫院／診所</b><br>天心中醫診所<br>🚶 2.0 分鐘步行（1091.7 公尺）</div>`)[0];
+                popup_294c51411c11a64328bd573304125dcf.setContent(html_a86c51b14c6e49e11bf3d8ee8791f70f);
+            
+        
+
+        marker_a36a24a644b10f6167eef4a2a210ef85.bindPopup(popup_294c51411c11a64328bd573304125dcf)
+        ;
+
+        
+    
+    
+            marker_a36a24a644b10f6167eef4a2a210ef85.bindTooltip(
+                `<div>
+                     🏥 醫院／診所 天心中醫診所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a36a24a644b10f6167eef4a2a210ef85.setIcon(icon_3b77962f586434849f0c946126343512);
+            
+    
+            var marker_712135494649c5d8f26c1365785671b3 = L.marker(
+                [25.044802, 121.5084511],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_9693b3d50dd43bb0fdf135de00428402 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4240916006682039df6d8eb4b56f2bb = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_bae3980f17e6d58cb093c85dc9358bc4 = $(`<div id="html_bae3980f17e6d58cb093c85dc9358bc4" style="width: 100.0%; height: 100.0%;"><b>🏥 醫院／診所</b><br>君綺時尚診所<br>🚶 0.9 分鐘步行（421.6 公尺）</div>`)[0];
+                popup_d4240916006682039df6d8eb4b56f2bb.setContent(html_bae3980f17e6d58cb093c85dc9358bc4);
+            
+        
+
+        marker_712135494649c5d8f26c1365785671b3.bindPopup(popup_d4240916006682039df6d8eb4b56f2bb)
+        ;
+
+        
+    
+    
+            marker_712135494649c5d8f26c1365785671b3.bindTooltip(
+                `<div>
+                     🏥 醫院／診所 君綺時尚診所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_712135494649c5d8f26c1365785671b3.setIcon(icon_9693b3d50dd43bb0fdf135de00428402);
+            
+    
+            var marker_f4864439dc71e7339817ade5681c44f9 = L.marker(
+                [25.0446559, 121.5113721],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_69a604ec0b5739262aea1c2fa3cb79f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d0b738fb5e79320b7497666e03c0a596 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_4ddf76e75d432c31975ca751ee22d7e3 = $(`<div id="html_4ddf76e75d432c31975ca751ee22d7e3" style="width: 100.0%; height: 100.0%;"><b>🏥 醫院／診所</b><br>立光診所<br>🚶 2.2 分鐘步行（1198.5 公尺）</div>`)[0];
+                popup_d0b738fb5e79320b7497666e03c0a596.setContent(html_4ddf76e75d432c31975ca751ee22d7e3);
+            
+        
+
+        marker_f4864439dc71e7339817ade5681c44f9.bindPopup(popup_d0b738fb5e79320b7497666e03c0a596)
+        ;
+
+        
+    
+    
+            marker_f4864439dc71e7339817ade5681c44f9.bindTooltip(
+                `<div>
+                     🏥 醫院／診所 立光診所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f4864439dc71e7339817ade5681c44f9.setIcon(icon_69a604ec0b5739262aea1c2fa3cb79f5);
+            
+    
+            var marker_c212cb96f1f96163261673737d2de309 = L.marker(
+                [25.0512131, 121.5091639],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_3189cea98d26aad11cb164fe540071fa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d070ff0ee14e94af2c7c6aa40dfd7016 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2e29775943b63d1c15d329a96d579d56 = $(`<div id="html_2e29775943b63d1c15d329a96d579d56" style="width: 100.0%; height: 100.0%;"><b>🏥 醫院／診所</b><br>臺北市立聯合醫院中興院區<br>🚶 1.8 分鐘步行（599.8 公尺）</div>`)[0];
+                popup_d070ff0ee14e94af2c7c6aa40dfd7016.setContent(html_2e29775943b63d1c15d329a96d579d56);
+            
+        
+
+        marker_c212cb96f1f96163261673737d2de309.bindPopup(popup_d070ff0ee14e94af2c7c6aa40dfd7016)
+        ;
+
+        
+    
+    
+            marker_c212cb96f1f96163261673737d2de309.bindTooltip(
+                `<div>
+                     🏥 醫院／診所 臺北市立聯合醫院中興院區
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c212cb96f1f96163261673737d2de309.setIcon(icon_3189cea98d26aad11cb164fe540071fa);
+            
+    
+            var marker_fba73cc3840681129428843b30c449c8 = L.marker(
+                [25.0442679, 121.5047337],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_58842d3070586e42fc167c9c0bf66f24 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "pink",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d440d6c6bcfde383236f4e8990761b21 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_bcb7fee09e39f4c78c66f2177a8bdd22 = $(`<div id="html_bcb7fee09e39f4c78c66f2177a8bdd22" style="width: 100.0%; height: 100.0%;"><b>🏥 醫院／診所</b><br>臺北市立聯合醫院昆明院區<br>🚶 2.6 分鐘步行（1543.3 公尺）</div>`)[0];
+                popup_d440d6c6bcfde383236f4e8990761b21.setContent(html_bcb7fee09e39f4c78c66f2177a8bdd22);
+            
+        
+
+        marker_fba73cc3840681129428843b30c449c8.bindPopup(popup_d440d6c6bcfde383236f4e8990761b21)
+        ;
+
+        
+    
+    
+            marker_fba73cc3840681129428843b30c449c8.bindTooltip(
+                `<div>
+                     🏥 醫院／診所 臺北市立聯合醫院昆明院區
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fba73cc3840681129428843b30c449c8.setIcon(icon_58842d3070586e42fc167c9c0bf66f24);
+            
+    
+            var marker_aae2dc2fbe6b7d11d922eeb28a2fd911 = L.marker(
+                [25.0443151, 121.5099731],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_f5fa691bf4a9363dc0b059797f083ff2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9ae96f2532f3ce621587d02b4ab15a23 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_e9a7f05eea7545ab1f054e738913d269 = $(`<div id="html_e9a7f05eea7545ab1f054e738913d269" style="width: 100.0%; height: 100.0%;"><b>🚔 警察／派出所</b><br>博愛路派出所<br>🚶 1.7 分鐘步行（632.5 公尺）</div>`)[0];
+                popup_9ae96f2532f3ce621587d02b4ab15a23.setContent(html_e9a7f05eea7545ab1f054e738913d269);
+            
+        
+
+        marker_aae2dc2fbe6b7d11d922eeb28a2fd911.bindPopup(popup_9ae96f2532f3ce621587d02b4ab15a23)
+        ;
+
+        
+    
+    
+            marker_aae2dc2fbe6b7d11d922eeb28a2fd911.bindTooltip(
+                `<div>
+                     🚔 警察／派出所 博愛路派出所
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aae2dc2fbe6b7d11d922eeb28a2fd911.setIcon(icon_f5fa691bf4a9363dc0b059797f083ff2);
+            
+    
+            var marker_fc776e410f1ed76ec012f3335e150d7c = L.marker(
+                [25.0503449, 121.511379],
+                {
+}
+            ).addTo(marker_cluster_6791ff3550cb314909080c00c5bbfa9c);
+        
+    
+            var icon_fa4344a77c7833e838d1cfcc3051af1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shield",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bc31c22b95f64f5e266d2ef8a6885f4 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_528c1b9a36b398c953893a7d923d8b27 = $(`<div id="html_528c1b9a36b398c953893a7d923d8b27" style="width: 100.0%; height: 100.0%;"><b>🚒 消防局／分隊</b><br>延平分隊<br>🚶 2.0 分鐘步行（803.1 公尺）</div>`)[0];
+                popup_9bc31c22b95f64f5e266d2ef8a6885f4.setContent(html_528c1b9a36b398c953893a7d923d8b27);
+            
+        
+
+        marker_fc776e410f1ed76ec012f3335e150d7c.bindPopup(popup_9bc31c22b95f64f5e266d2ef8a6885f4)
+        ;
+
+        
+    
+    
+            marker_fc776e410f1ed76ec012f3335e150d7c.bindTooltip(
+                `<div>
+                     🚒 消防局／分隊 延平分隊
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fc776e410f1ed76ec012f3335e150d7c.setIcon(icon_fa4344a77c7833e838d1cfcc3051af1f);
+            
+    
+            marker_cluster_6791ff3550cb314909080c00c5bbfa9c.addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_0ff37d72035f66f1818d4c2b5987bc9e = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045159, 121.50908], [25.045157, 121.509219], [25.045156, 121.509343], [25.045156, 121.509428], [25.045157, 121.509546]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_dbb9ce273ff70ac143aba4b9648bcf9a = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043779, 121.508404], [25.043991, 121.507449]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_5ad183c7d380c90f9ea0b0e1ca9fedfd = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044701, 121.506979], [25.044683, 121.507056], [25.044676, 121.507086], [25.044744, 121.507107]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_12f1ddbc47d1c047bcd1bf562448ffc9 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044839, 121.506389], [25.044941, 121.505951], [25.045049, 121.505492], [25.045068, 121.505414], [25.045372, 121.504103], [25.045394, 121.504008]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_f0a3b6a375cb54728a307d9aa3040705 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043259, 121.508416], [25.04245, 121.508187], [25.04238, 121.508167], [25.042262, 121.508133], [25.042287, 121.508033], [25.042357, 121.507703], [25.042363, 121.507495], [25.042444, 121.507517], [25.042533, 121.507542], [25.042684, 121.507583], [25.042771, 121.507581], [25.042831, 121.507573], [25.043379, 121.507235], [25.043444, 121.50722], [25.043445, 121.507341], [25.043444, 121.507349]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_a3172d8493e661738689fb3fed941f50 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046586, 121.506876]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_012311bcc63be11ea6df9731467b04a7 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046678, 121.506476], [25.046795, 121.505989], [25.046818, 121.505904], [25.046834, 121.505839], [25.047027, 121.505124], [25.046619, 121.505066], [25.046468, 121.505051], [25.046121, 121.504957], [25.046085, 121.505093]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_ceb74f2d0fb56724252d94debd0b3cec = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044839, 121.506389], [25.044941, 121.505951], [25.045049, 121.505492], [25.045068, 121.505414], [25.045164, 121.504999]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_c10e1ca725196625584d9c7d80e4495c = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044271, 121.506371], [25.044234, 121.50636], [25.044138, 121.506332], [25.043743, 121.506212], [25.043685, 121.506197], [25.043608, 121.50617], [25.043476, 121.506132]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_288c783e1da182aeb12c5c9a10519408 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045987, 121.513154], [25.045989, 121.512457], [25.04599, 121.511429], [25.045993, 121.511318], [25.046226, 121.511288], [25.046752, 121.511229], [25.046934, 121.511209], [25.047071, 121.511202], [25.047155, 121.511201], [25.047214, 121.511205], [25.047271, 121.511209], [25.047317, 121.511215], [25.047372, 121.511223], [25.047423, 121.511251], [25.04746, 121.511296], [25.047481, 121.511325], [25.0475, 121.511379], [25.047521, 121.511479], [25.047532, 121.5116], [25.047524, 121.511673], [25.047387, 121.512224], [25.04738, 121.51227], [25.047321, 121.512669]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_f6d264d3dc7d943e67c27f25d080297b = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045652, 121.506855], [25.045645, 121.506886]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_f5e69c56ca16307b5ff215a9d19854be = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045457, 121.506712]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_d0b009b0e0a2013239dc1cb18c46be05 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045159, 121.50908], [25.045157, 121.509219], [25.045156, 121.509343], [25.045156, 121.509428], [25.045161, 121.510265], [25.045161, 121.510273]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_ec92000305ecb18b91c57110abfb159d = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.046064, 121.509094], [25.046251, 121.508286], [25.046292, 121.508096], [25.046306, 121.508034], [25.045845, 121.507903], [25.045514, 121.507807], [25.04544, 121.507788], [25.045427, 121.507841], [25.045398, 121.507971]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_474689df7146deaf442f67bda2189cde = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044271, 121.506371], [25.044234, 121.50636], [25.04425, 121.506294], [25.044314, 121.50603], [25.044326, 121.505868]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_5b60e56909bd2362f101b3ddf9a1d5ca = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043259, 121.508416], [25.04245, 121.508187], [25.04238, 121.508167], [25.042262, 121.508133], [25.042287, 121.508033], [25.042357, 121.507703], [25.042363, 121.507495], [25.042387, 121.507409], [25.042527, 121.506869], [25.042608, 121.506524], [25.042615, 121.506484], [25.042637, 121.506394], [25.042726, 121.506029], [25.042748, 121.505941], [25.042771, 121.505844], [25.042878, 121.505402], [25.042944, 121.505118], [25.043009, 121.504896], [25.04302, 121.504824], [25.0431, 121.504846], [25.043512, 121.504957], [25.043878, 121.505071], [25.04395, 121.505088], [25.044007, 121.505107], [25.044443, 121.505232], [25.04452, 121.505258], [25.044675, 121.505304], [25.044772, 121.505331], [25.044918, 121.505372]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_cf391d73ef26027f3c0216f8d8c01217 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045159, 121.50908], [25.045157, 121.509219], [25.045156, 121.509343], [25.045156, 121.509428], [25.045161, 121.510265], [25.045163, 121.510408], [25.045161, 121.510476], [25.045091, 121.510456], [25.044924, 121.510408]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_b7ea1d58859fa3286c59165b9f22aa0a = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045159, 121.50908], [25.045157, 121.509219], [25.045156, 121.509343], [25.045156, 121.509428], [25.045161, 121.510265], [25.045163, 121.510408], [25.045161, 121.510476], [25.045162, 121.510558], [25.045163, 121.510907], [25.045167, 121.511331], [25.045169, 121.51141], [25.045167, 121.511496], [25.04517, 121.512257], [25.045073, 121.512262]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_71178eb0d762aea6d04b1e813cd6a4a9 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045987, 121.513154], [25.045989, 121.512457], [25.045989, 121.512203]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_211de4a266e60fdab5ce973647a10653 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046678, 121.506476], [25.046795, 121.505989], [25.046818, 121.505904], [25.046834, 121.505839], [25.047027, 121.505124], [25.047107, 121.504789]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_2c70003351c0f95ceac075c07434ff25 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046678, 121.506476], [25.046795, 121.505989], [25.046818, 121.505904], [25.046857, 121.505913], [25.04707, 121.505975]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_7b871630f34072460794620c795654af = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.046064, 121.509094], [25.046251, 121.508286], [25.046292, 121.508096], [25.046306, 121.508034], [25.046072, 121.507968]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_6011c8c4c84fbee30c44ef6adf21497d = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044271, 121.506371], [25.044234, 121.50636], [25.044138, 121.506332], [25.044031, 121.506299]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_1a06e7eb37a80ac9b29dabbe1242db6f = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046678, 121.506476], [25.046795, 121.505989], [25.046818, 121.505904], [25.046834, 121.505839], [25.047027, 121.505124], [25.046619, 121.505066], [25.046468, 121.505051], [25.046121, 121.504957], [25.046061, 121.505183], [25.046039, 121.505265], [25.045991, 121.505445]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_059a39533b1ba2fa2c82f9282fd22386 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045917, 121.513248], [25.045668, 121.513247], [25.045611, 121.513246], [25.045499, 121.513245], [25.045233, 121.513244], [25.045171, 121.513243], [25.045086, 121.513242], [25.044779, 121.513238], [25.044529, 121.513235], [25.044419, 121.513234], [25.044125, 121.51323], [25.044064, 121.513229], [25.044066, 121.513131], [25.044078, 121.512575], [25.044082, 121.512369], [25.044087, 121.512242], [25.044115, 121.511652]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_1186c61cef3adbcf18b9720b5ab04e93 = L.polyline(
+                [[25.047345, 121.508316], [25.047547, 121.507451]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_b97409e550219eb6593410e703e627e2 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045917, 121.513248], [25.045668, 121.513247], [25.045611, 121.513246], [25.045499, 121.513245], [25.045233, 121.513244], [25.045171, 121.513243], [25.045086, 121.513242], [25.044779, 121.513238], [25.044529, 121.513235], [25.044419, 121.513234], [25.044125, 121.51323], [25.044064, 121.513229], [25.044066, 121.513131], [25.044078, 121.512575], [25.044082, 121.512369], [25.044087, 121.512242], [25.044117, 121.511612], [25.044122, 121.511537], [25.044124, 121.511487], [25.044128, 121.511232]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_ab202433255c5c40567c162ddba09066 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044839, 121.506389], [25.044941, 121.505951], [25.045049, 121.505492], [25.045068, 121.505414], [25.045087, 121.505334]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_cf7bbc22ecfc03766b36174c3e35ef61 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.047405, 121.509946], [25.047837, 121.510055], [25.048076, 121.509985], [25.048229, 121.510006], [25.048396, 121.510058], [25.048496, 121.510086], [25.048872, 121.510184], [25.049198, 121.510268], [25.049409, 121.510324], [25.049959, 121.51047], [25.050067, 121.5105], [25.050135, 121.510516], [25.050284, 121.510538], [25.050361, 121.510552], [25.050396, 121.51055]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_2ba288f4678a6a339b597d49aa0e7ab5 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043259, 121.508416], [25.04245, 121.508187], [25.04238, 121.508167], [25.042262, 121.508133], [25.042287, 121.508033], [25.042357, 121.507703], [25.042363, 121.507495], [25.042387, 121.507409], [25.042527, 121.506869], [25.042608, 121.506524], [25.042615, 121.506484], [25.042637, 121.506394], [25.042726, 121.506029], [25.042748, 121.505941], [25.042771, 121.505844], [25.042878, 121.505402], [25.042944, 121.505118], [25.043009, 121.504896], [25.04302, 121.504824], [25.0431, 121.504846], [25.043512, 121.504957], [25.043878, 121.505071], [25.04395, 121.505088], [25.044007, 121.505107], [25.044443, 121.505232], [25.04452, 121.505258], [25.044675, 121.505304], [25.044839, 121.504501], [25.044714, 121.504464]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_41327ae38f727c77e580e15807650826 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046501, 121.507015], [25.046126, 121.506906], [25.045747, 121.506795], [25.045674, 121.506775], [25.045584, 121.506749], [25.045285, 121.506662], [25.044808, 121.506523], [25.044839, 121.506389], [25.044941, 121.505951], [25.045049, 121.505492], [25.045068, 121.505414], [25.045291, 121.504452]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_c4c31f92f99f1bbaf31598397aa57290 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.0475, 121.507301], [25.047283, 121.507238], [25.046619, 121.507049], [25.046555, 121.50703], [25.046574, 121.506929], [25.046678, 121.506476], [25.046795, 121.505989], [25.046818, 121.505904], [25.046834, 121.505839], [25.047027, 121.505124], [25.046619, 121.505066], [25.046468, 121.505051], [25.046121, 121.504957], [25.046061, 121.505183], [25.046039, 121.505265], [25.045938, 121.505645], [25.045877, 121.505897], [25.045838, 121.506062]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_318dcd57c76f1d2659725a4ca82ce96a = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047079, 121.509996], [25.04721, 121.510114], [25.047247, 121.510186], [25.047296, 121.510244], [25.047481, 121.510434], [25.047511, 121.510463], [25.04753, 121.510491], [25.047541, 121.51052], [25.047544, 121.510549], [25.047535, 121.510734], [25.047532, 121.510801], [25.047526, 121.510886], [25.047516, 121.510929], [25.047499, 121.510972], [25.047465, 121.511021], [25.047439, 121.511051], [25.047392, 121.511077], [25.047358, 121.511095], [25.047315, 121.5111], [25.047281, 121.511095], [25.047248, 121.51109], [25.047175, 121.511068], [25.047094, 121.511041], [25.047058, 121.511031], [25.047037, 121.511028], [25.046938, 121.511003], [25.046597, 121.510906], [25.046424, 121.510856], [25.046036, 121.510738], [25.04597, 121.510718], [25.045966, 121.510639], [25.045956, 121.510388], [25.045955, 121.510325], [25.045951, 121.510285], [25.045947, 121.51015]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_74bf6dfa8323d75a37dc0b8737169cfc = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045917, 121.513248], [25.045668, 121.513247], [25.045611, 121.513246], [25.045499, 121.513245], [25.045233, 121.513244], [25.045171, 121.513243], [25.045086, 121.513242], [25.044779, 121.513238], [25.044529, 121.513235], [25.044419, 121.513234], [25.044125, 121.51323], [25.044064, 121.513229], [25.044066, 121.513131], [25.044078, 121.512575], [25.044082, 121.512369], [25.044087, 121.512242], [25.044093, 121.512118]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_c915d0d0c064937e26762e4c013b1012 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047079, 121.509996], [25.04721, 121.510114], [25.047247, 121.510186], [25.047296, 121.510244], [25.047481, 121.510434], [25.047511, 121.510463], [25.04753, 121.510491], [25.047541, 121.51052], [25.047544, 121.510549], [25.047535, 121.510734], [25.047532, 121.510801], [25.047526, 121.510886], [25.047516, 121.510929], [25.047499, 121.510972], [25.047465, 121.511021], [25.047439, 121.511051], [25.047392, 121.511077], [25.047358, 121.511095], [25.047315, 121.5111], [25.047281, 121.511095], [25.047248, 121.51109], [25.047175, 121.511068], [25.047094, 121.511041], [25.047058, 121.511031], [25.047037, 121.511028], [25.046938, 121.511003], [25.046597, 121.510906], [25.046424, 121.510856], [25.046432, 121.51082], [25.046491, 121.510566], [25.046492, 121.510537]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_e83203eb65523797f499d004a6b1b56e = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045917, 121.513248], [25.045668, 121.513247], [25.045611, 121.513246], [25.045499, 121.513245], [25.045233, 121.513244], [25.045171, 121.513243], [25.045086, 121.513242], [25.044779, 121.513238], [25.044529, 121.513235], [25.044419, 121.513234], [25.044125, 121.51323], [25.044064, 121.513229], [25.044066, 121.513131], [25.044078, 121.512575], [25.044082, 121.512369], [25.044087, 121.512242], [25.044099, 121.511994]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_a8b1a2aaa81da1ca61f45f30f0948457 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044834, 121.508729], [25.04489, 121.508475]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_955f616991603970668557fe09311ccf = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.04722, 121.51005], [25.047615, 121.510153], [25.047803, 121.510197], [25.048075, 121.510245], [25.048074, 121.510311], [25.048063, 121.510699], [25.048042, 121.511084], [25.04802, 121.511216], [25.048001, 121.5113], [25.047975, 121.511378], [25.047908, 121.511522], [25.047842, 121.511634], [25.047776, 121.511726], [25.047702, 121.511817], [25.047658, 121.511871], [25.047587, 121.51198], [25.047516, 121.512122], [25.047461, 121.512251], [25.047301, 121.512803], [25.047233, 121.513076], [25.047186, 121.513271], [25.047029, 121.513276], [25.04661, 121.51326], [25.046472, 121.513258], [25.046061, 121.51325], [25.045986, 121.513249], [25.045917, 121.513248], [25.045668, 121.513247], [25.045611, 121.513246], [25.045499, 121.513245], [25.045233, 121.513244], [25.045171, 121.513243], [25.045086, 121.513242], [25.044779, 121.513238], [25.044529, 121.513235], [25.044419, 121.513234], [25.044125, 121.51323], [25.044064, 121.513229], [25.044066, 121.513131], [25.044078, 121.512575], [25.044082, 121.512369], [25.044087, 121.512242], [25.044117, 121.511612], [25.044122, 121.511537], [25.044666, 121.511471]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_cf48f4249067564d06a0ade809099401 = L.polyline(
+                [[25.047345, 121.508316], [25.047556, 121.507412], [25.047579, 121.507328], [25.047637, 121.507342], [25.048427, 121.50757], [25.048566, 121.50761], [25.048706, 121.50765], [25.048807, 121.507679], [25.049208, 121.507794], [25.049687, 121.507931], [25.050069, 121.50804], [25.050323, 121.508112], [25.050406, 121.508136], [25.050612, 121.50819], [25.050728, 121.508225], [25.050797, 121.508247], [25.051081, 121.508323], [25.051448, 121.508421], [25.05141, 121.508502], [25.051383, 121.508566], [25.051328, 121.508873], [25.051328, 121.508909], [25.051342, 121.508931]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_c22e271994cddac95caa54bec9fc1f62 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045036, 121.508925], [25.044816, 121.508862], [25.044576, 121.508793], [25.044406, 121.508745], [25.044296, 121.508714], [25.044212, 121.508689], [25.044071, 121.508649], [25.04375, 121.508558], [25.043259, 121.508416], [25.04245, 121.508187], [25.04238, 121.508167], [25.042262, 121.508133], [25.042287, 121.508033], [25.042357, 121.507703], [25.042363, 121.507495], [25.042387, 121.507409], [25.042527, 121.506869], [25.042608, 121.506524], [25.042615, 121.506484], [25.042637, 121.506394], [25.042726, 121.506029], [25.042748, 121.505941], [25.042771, 121.505844], [25.042878, 121.505402], [25.042944, 121.505118], [25.043009, 121.504896], [25.04302, 121.504824], [25.043046, 121.504733], [25.043176, 121.504216], [25.043296, 121.503656], [25.043299, 121.503639], [25.043317, 121.503559], [25.04347, 121.502938], [25.043476, 121.502915], [25.04348, 121.502897], [25.043541, 121.502629], [25.043713, 121.502669], [25.043798, 121.502688], [25.043864, 121.502703], [25.04404, 121.502744], [25.04448, 121.502866], [25.044249, 121.503828], [25.044133, 121.50429], [25.044086, 121.504471], [25.044041, 121.504671]],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "pink", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_408a29633aeec048def6a5b16feafda4 = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.046954, 121.509472], [25.046191, 121.509255], [25.046048, 121.509215], [25.045972, 121.509193], [25.04561, 121.509089], [25.045282, 121.508995], [25.045168, 121.508961], [25.045159, 121.50908], [25.045157, 121.509219], [25.045156, 121.509343], [25.045156, 121.509428], [25.045161, 121.510265], [25.045163, 121.510408], [25.045161, 121.510476], [25.045091, 121.510456], [25.044549, 121.510302], [25.044144, 121.510184], [25.044148, 121.509969]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var poly_line_f048bafbf86d5c5b12efbd5520aedbad = L.polyline(
+                [[25.047345, 121.508316], [25.047343, 121.508326], [25.047095, 121.509389], [25.047067, 121.509506], [25.047034, 121.509642], [25.046976, 121.509884], [25.047024, 121.509903], [25.047085, 121.50992], [25.047405, 121.509946], [25.047837, 121.510055], [25.048076, 121.509985], [25.048229, 121.510006], [25.048396, 121.510058], [25.048496, 121.510086], [25.048872, 121.510184], [25.049198, 121.510268], [25.049409, 121.510324], [25.049959, 121.51047], [25.050067, 121.5105], [25.050051, 121.510633], [25.049861, 121.51162], [25.049782, 121.511938], [25.049983, 121.512013], [25.050052, 121.51167], [25.050149, 121.511216], [25.050167, 121.511126], [25.050268, 121.511149], [25.050382, 121.511174]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": "5 5", "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.35, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var feature_group_330d40d9e1ed9e67637bcef5712e2d03 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_1884321f8c20574c5bb1eeda7ae02e20 = L.circleMarker(
+                [25.0452206, 121.5076312],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_6e4cf27817c5f5084fd40aeb925aed42 = L.circleMarker(
+                [25.0452206, 121.5076312],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_5f049edb33dfb435f99ead8acc18c139 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_49c0bd1232a6179d33a78213470a5255 = $(`<div id="html_49c0bd1232a6179d33a78213470a5255" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>窖床音樂 Bar<br>🚶 1.4 分鐘步行（489.8 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_5f049edb33dfb435f99ead8acc18c139.setContent(html_49c0bd1232a6179d33a78213470a5255);
+            
+        
+
+        circle_marker_6e4cf27817c5f5084fd40aeb925aed42.bindPopup(popup_5f049edb33dfb435f99ead8acc18c139)
+        ;
+
+        
+    
+    
+            circle_marker_6e4cf27817c5f5084fd40aeb925aed42.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜窖床音樂 Bar｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99b2eece4f537361cffb4bedcfe01971 = L.circleMarker(
+                [25.0468046, 121.5055267],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_c8bc477932eeabf38f0bbe8053b0c36b = L.circleMarker(
+                [25.0468046, 121.5055267],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_c586d2ef2820936acea4c1e48a1f5b5c = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_85dcc088853a44fa5146af6ba76d25d6 = $(`<div id="html_85dcc088853a44fa5146af6ba76d25d6" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>啤酒調酒<br>🚶 1.1 分鐘步行（373.8 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_c586d2ef2820936acea4c1e48a1f5b5c.setContent(html_85dcc088853a44fa5146af6ba76d25d6);
+            
+        
+
+        circle_marker_c8bc477932eeabf38f0bbe8053b0c36b.bindPopup(popup_c586d2ef2820936acea4c1e48a1f5b5c)
+        ;
+
+        
+    
+    
+            circle_marker_c8bc477932eeabf38f0bbe8053b0c36b.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜啤酒調酒｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dd66228b19a815593ee471dd16510a8 = L.circleMarker(
+                [25.0461649, 121.5078354],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_6f34fdd663f528b50838dcd7506490ff = L.circleMarker(
+                [25.0461649, 121.5078354],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_13cc773ec309dbe9c2e8b6d604bcfe18 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2eda7e384682fbe46b7155cd8d13e9ea = $(`<div id="html_2eda7e384682fbe46b7155cd8d13e9ea" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>Commander<br>🚶 1.0 分鐘步行（383.4 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_13cc773ec309dbe9c2e8b6d604bcfe18.setContent(html_2eda7e384682fbe46b7155cd8d13e9ea);
+            
+        
+
+        circle_marker_6f34fdd663f528b50838dcd7506490ff.bindPopup(popup_13cc773ec309dbe9c2e8b6d604bcfe18)
+        ;
+
+        
+    
+    
+            circle_marker_6f34fdd663f528b50838dcd7506490ff.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜Commander｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0427352eaebeba8dc7e04350638f9bd4 = L.circleMarker(
+                [25.046442, 121.5072363],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_4cf766c8e52e20dd299c3bf68e18d88f = L.circleMarker(
+                [25.046442, 121.5072363],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_e158f035a033a0691c99c210ffa1b38c = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_85f6f804ab5aedb0eb761863f2b02f5e = $(`<div id="html_85f6f804ab5aedb0eb761863f2b02f5e" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>The 58 bar<br>🚶 1.1 分鐘步行（444.9 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_e158f035a033a0691c99c210ffa1b38c.setContent(html_85f6f804ab5aedb0eb761863f2b02f5e);
+            
+        
+
+        circle_marker_4cf766c8e52e20dd299c3bf68e18d88f.bindPopup(popup_e158f035a033a0691c99c210ffa1b38c)
+        ;
+
+        
+    
+    
+            circle_marker_4cf766c8e52e20dd299c3bf68e18d88f.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜The 58 bar｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_434e94170dd10d08ebc0b011e111550e = L.circleMarker(
+                [25.0460401, 121.5088823],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_5c02c61c06c7234015a5c81f2ad251dd = L.circleMarker(
+                [25.0460401, 121.5088823],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_01233abbf1066bf70f1984a664525a7a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b85f2c990825224c913d9e47334df391 = $(`<div id="html_b85f2c990825224c913d9e47334df391" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>Piu! Piu! Pizza mafia<br>🚶 0.6 分鐘步行（273.1 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_01233abbf1066bf70f1984a664525a7a.setContent(html_b85f2c990825224c913d9e47334df391);
+            
+        
+
+        circle_marker_5c02c61c06c7234015a5c81f2ad251dd.bindPopup(popup_01233abbf1066bf70f1984a664525a7a)
+        ;
+
+        
+    
+    
+            circle_marker_5c02c61c06c7234015a5c81f2ad251dd.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜Piu! Piu! Pizza mafia｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0844f049df2120502357657b1b2b790c = L.circleMarker(
+                [25.0457671, 121.5097299],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_89ff2a99ccbb324da700a28979c55d32 = L.circleMarker(
+                [25.0457671, 121.5097299],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_ce1689d18bd7dd851c25744e9510cc39 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_d29df4bab6991cda5e101fdd84ba068f = $(`<div id="html_d29df4bab6991cda5e101fdd84ba068f" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>二丁目<br>🚶 1.6 分鐘步行（580.6 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_ce1689d18bd7dd851c25744e9510cc39.setContent(html_d29df4bab6991cda5e101fdd84ba068f);
+            
+        
+
+        circle_marker_89ff2a99ccbb324da700a28979c55d32.bindPopup(popup_ce1689d18bd7dd851c25744e9510cc39)
+        ;
+
+        
+    
+    
+            circle_marker_89ff2a99ccbb324da700a28979c55d32.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜二丁目｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66cfc16a66453dbb8e7cc37232586338 = L.circleMarker(
+                [25.0443418, 121.5082248],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_ed672829fb2f5372f52b499db64e7281 = L.circleMarker(
+                [25.0443418, 121.5082248],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_4558bac9747ac0f01057d8bb3993439f = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_82968821ac1d43454183ee5217861673 = $(`<div id="html_82968821ac1d43454183ee5217861673" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🍺 酒吧／夜店</b><br>CINE Teppan bistro<br>🚶 1.1 分鐘步行（490.3 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 20 分</span></div></div>`)[0];
+                popup_4558bac9747ac0f01057d8bb3993439f.setContent(html_82968821ac1d43454183ee5217861673);
+            
+        
+
+        circle_marker_ed672829fb2f5372f52b499db64e7281.bindPopup(popup_4558bac9747ac0f01057d8bb3993439f)
+        ;
+
+        
+    
+    
+            circle_marker_ed672829fb2f5372f52b499db64e7281.bindTooltip(
+                `<div>
+                     ⚠️ 🍺 酒吧／夜店｜CINE Teppan bistro｜扣 20 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90ebf3fc5068dc6a1d3d2057d48338bf = L.circleMarker(
+                [25.0464104, 121.5073823],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_e56d3c0563f49729add4d927e3a6b2a3 = L.circleMarker(
+                [25.0464104, 121.5073823],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_3b484e5681fe3b842611d752de8321c4 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_9707a6c21dc9f6da90dde7ba0ed53219 = $(`<div id="html_9707a6c21dc9f6da90dde7ba0ed53219" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎤 KTV／歌廳</b><br>夢之軒<br>🚶 1.0 分鐘步行（429.8 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_3b484e5681fe3b842611d752de8321c4.setContent(html_9707a6c21dc9f6da90dde7ba0ed53219);
+            
+        
+
+        circle_marker_e56d3c0563f49729add4d927e3a6b2a3.bindPopup(popup_3b484e5681fe3b842611d752de8321c4)
+        ;
+
+        
+    
+    
+            circle_marker_e56d3c0563f49729add4d927e3a6b2a3.bindTooltip(
+                `<div>
+                     ⚠️ 🎤 KTV／歌廳｜夢之軒｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54516e587111dd78cc1e6abbcc358e23 = L.circleMarker(
+                [25.0447085, 121.5063845],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_f19612ee9d8cdd8e17d4cfb5535aac0e = L.circleMarker(
+                [25.0447085, 121.5063845],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_eb8a26e9df5f124fb95b336929221a75 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b679533f1c36632554d3700a00fcea89 = $(`<div id="html_b679533f1c36632554d3700a00fcea89" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>娃娃店<br>🚶 1.3 分鐘步行（434.6 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_eb8a26e9df5f124fb95b336929221a75.setContent(html_b679533f1c36632554d3700a00fcea89);
+            
+        
+
+        circle_marker_f19612ee9d8cdd8e17d4cfb5535aac0e.bindPopup(popup_eb8a26e9df5f124fb95b336929221a75)
+        ;
+
+        
+    
+    
+            circle_marker_f19612ee9d8cdd8e17d4cfb5535aac0e.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜娃娃店｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4eae5245252669418c748902b27a7f1f = L.circleMarker(
+                [25.044666, 121.5068579],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_a5a64f1b27afce5161fcdf8a6e3dc826 = L.circleMarker(
+                [25.044666, 121.5068579],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_8c78511bd9cce3954a24f9127fd61c97 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a0023a3e3c034afbd3331e91dca2d023 = $(`<div id="html_a0023a3e3c034afbd3331e91dca2d023" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>MASA<br>🚶 1.5 分鐘步行（457.3 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_8c78511bd9cce3954a24f9127fd61c97.setContent(html_a0023a3e3c034afbd3331e91dca2d023);
+            
+        
+
+        circle_marker_a5a64f1b27afce5161fcdf8a6e3dc826.bindPopup(popup_8c78511bd9cce3954a24f9127fd61c97)
+        ;
+
+        
+    
+    
+            circle_marker_a5a64f1b27afce5161fcdf8a6e3dc826.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜MASA｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00e90489dd4bdfcdfc73c3739270cc7a = L.circleMarker(
+                [25.0444405, 121.5077879],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_e07433b33a800cd8ec2e4422fa035472 = L.circleMarker(
+                [25.0444405, 121.5077879],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_980973377415ece4bed51ed7dfc4bee0 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_bca1dbe6ec5f5c4962b4264212a67537 = $(`<div id="html_bca1dbe6ec5f5c4962b4264212a67537" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>PlanB Studio<br>🚶 1.4 分鐘步行（535.7 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_980973377415ece4bed51ed7dfc4bee0.setContent(html_bca1dbe6ec5f5c4962b4264212a67537);
+            
+        
+
+        circle_marker_e07433b33a800cd8ec2e4422fa035472.bindPopup(popup_980973377415ece4bed51ed7dfc4bee0)
+        ;
+
+        
+    
+    
+            circle_marker_e07433b33a800cd8ec2e4422fa035472.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜PlanB Studio｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4849aa1ae5c5a7b806e32fd8552ef060 = L.circleMarker(
+                [25.0444287, 121.5078386],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_80f50a43b050c8c2d9671d0394768e33 = L.circleMarker(
+                [25.0444287, 121.5078386],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_6bf915426c0baf5e9bb1ffa0306cc4e1 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_96490331886c4fab4e930a901acc4367 = $(`<div id="html_96490331886c4fab4e930a901acc4367" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>小時候彈珠堂<br>🚶 1.4 分鐘步行（530.4 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_6bf915426c0baf5e9bb1ffa0306cc4e1.setContent(html_96490331886c4fab4e930a901acc4367);
+            
+        
+
+        circle_marker_80f50a43b050c8c2d9671d0394768e33.bindPopup(popup_6bf915426c0baf5e9bb1ffa0306cc4e1)
+        ;
+
+        
+    
+    
+            circle_marker_80f50a43b050c8c2d9671d0394768e33.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜小時候彈珠堂｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a14235f5fd77061777604a904f6f01be = L.circleMarker(
+                [25.0445098, 121.5081504],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_c848f00ebd3062a2d2323773af1e8cc8 = L.circleMarker(
+                [25.0445098, 121.5081504],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_176be511e741d4d32c99128b4b8863c7 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b2a5a0ae690d10eeeef177891acbd7a8 = $(`<div id="html_b2a5a0ae690d10eeeef177891acbd7a8" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>寶夾790<br>🚶 1.2 分鐘步行（502.2 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_176be511e741d4d32c99128b4b8863c7.setContent(html_b2a5a0ae690d10eeeef177891acbd7a8);
+            
+        
+
+        circle_marker_c848f00ebd3062a2d2323773af1e8cc8.bindPopup(popup_176be511e741d4d32c99128b4b8863c7)
+        ;
+
+        
+    
+    
+            circle_marker_c848f00ebd3062a2d2323773af1e8cc8.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜寶夾790｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4968249a0d6c30bcd51637b75eca4d52 = L.circleMarker(
+                [25.044497, 121.5082224],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e74c3c", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+            var circle_marker_ba7d1cd6a4795d366424d35f925b14e1 = L.circleMarker(
+                [25.044497, 121.5082224],
+                {"bubblingMouseEvents": true, "color": "#e74c3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_330d40d9e1ed9e67637bcef5712e2d03);
+        
+    
+        var popup_8f6fdf3b9fb6667829c5218dcc8f658d = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_f93840dcb24d94aee91f44c7a539b2d0 = $(`<div id="html_f93840dcb24d94aee91f44c7a539b2d0" style="width: 100.0%; height: 100.0%;"><div style='font-family:sans-serif;min-width:160px'><b style='color:#e74c3c'>🎰 電子遊藝場</b><br>少林寺景品龍爪手<br>🚶 1.1 分鐘步行（494.8 公尺）<br><span style='color:#e74c3c;font-weight:700'>⚠️ 扣 15 分</span></div></div>`)[0];
+                popup_8f6fdf3b9fb6667829c5218dcc8f658d.setContent(html_f93840dcb24d94aee91f44c7a539b2d0);
+            
+        
+
+        circle_marker_ba7d1cd6a4795d366424d35f925b14e1.bindPopup(popup_8f6fdf3b9fb6667829c5218dcc8f658d)
+        ;
+
+        
+    
+    
+            circle_marker_ba7d1cd6a4795d366424d35f925b14e1.bindTooltip(
+                `<div>
+                     ⚠️ 🎰 電子遊藝場｜少林寺景品龍爪手｜扣 15 分
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_330d40d9e1ed9e67637bcef5712e2d03.addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+        
+    
+            var layer_control_c2470c3733e988ff916dee765f8f121c_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_50157df9a3e97ed1df6e8fb10bc3bef7,
+                },
+                overlays :  {
+                    "\u5b89\u5168\u8a2d\u65bd" : marker_cluster_6791ff3550cb314909080c00c5bbfa9c,
+                    "\u26a0\ufe0f \u98a8\u96aa\u5834\u6240" : feature_group_330d40d9e1ed9e67637bcef5712e2d03,
+                },
+            };
+            let layer_control_c2470c3733e988ff916dee765f8f121c = L.control.layers(
+                layer_control_c2470c3733e988ff916dee765f8f121c_layers.base_layers,
+                layer_control_c2470c3733e988ff916dee765f8f121c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b02fb910452d24bc76c7229ecb0fa56e);
+
+        
+</script>
+</html>

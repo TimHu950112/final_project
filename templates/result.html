@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌙 分析結果｜夜安導航</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      background: #0f1117;
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 24px 20px 48px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    nav h1 { font-size: 1.5rem; color: #fff; }
+    nav a {
+      font-size: 0.9rem; color: #4c9fff; text-decoration: none;
+      border: 1px solid #4c9fff; padding: 6px 14px; border-radius: 6px;
+      transition: background 0.2s;
+    }
+    nav a:hover { background: rgba(76,159,255,0.1); }
+
+    .error-box {
+      background: #2a1a1a; border: 1px solid #c0392b; border-radius: 12px;
+      padding: 24px 28px; max-width: 600px; margin: 60px auto;
+      text-align: center; color: #e74c3c; font-size: 1.1rem;
+    }
+
+    .addr-bar {
+      background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 10px;
+      padding: 14px 20px; font-size: 0.85rem; color: #888;
+      margin-bottom: 20px; display: flex; gap: 16px; flex-wrap: wrap;
+      align-items: center;
+    }
+    .addr-bar span { color: #ccc; }
+
+    .gmaps-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px;
+      background: #1a6dff;
+      color: #fff; font-size: 0.85rem; font-weight: 600;
+      border-radius: 8px; text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .gmaps-btn:hover  { background: #0f5ce6; }
+    .gmaps-btn:active { transform: scale(0.97); }
+    .gmaps-btn-addr {
+      margin-left: auto;
+    }
+
+    /* 路線卡片 */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .route-card {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 12px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .route-card:hover { border-color: #3a3f55; }
+    .route-card.selected {
+      border-color: #4c9fff;
+      box-shadow: 0 0 0 1px #4c9fff55;
+    }
+    .route-card.best-route {
+      border-color: #27ae60;
+      box-shadow: 0 0 0 1px #27ae6066;
+    }
+    .route-card.selected.best-route {
+      border-color: #27ae60;
+      box-shadow: 0 0 0 2px #27ae6099;
+    }
+    .route-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.85rem; font-weight: 700;
+    }
+    .route-badges { display: flex; gap: 6px; align-items: center; }
+    .route-badge {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 20px;
+      background: #27ae6033; color: #27ae60; display: none;
+    }
+    .route-badge-selected {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 20px;
+      background: #4c9fff22; color: #4c9fff; display: none;
+    }
+    .route-card.best-route .route-badge { display: inline-block; }
+    .route-card.selected .route-badge-selected { display: inline-block; }
+    .route-card-meta { font-size: 0.82rem; color: #aaa; }
+    .route-card-safety { font-size: 0.8rem; color: #888; }
+    .route-card-safety.loaded { color: #4c9fff; }
+
+    /* 目前選擇提示列 */
+    .selected-route-bar {
+      background: #4c9fff18; border: 1px solid #4c9fff33;
+      border-radius: 8px; padding: 8px 16px;
+      font-size: 0.82rem; color: #4c9fff;
+      margin-bottom: 16px; display: none;
+    }
+
+    /* 天氣卡片 */
+    .weather-card {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 12px; padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .weather-card.warn { border-color: #e67e2266; background: #1f1710; }
+    .weather-icon { font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+    .weather-main { display: flex; flex-direction: column; gap: 2px; }
+    .weather-desc { font-size: 1rem; font-weight: 700; color: #ddd; }
+    .weather-meta { font-size: 0.82rem; color: #888; }
+    .weather-note {
+      margin-left: auto; font-size: 0.85rem; color: #4c9fff;
+      background: #4c9fff18; border-radius: 8px; padding: 6px 12px;
+    }
+    .weather-card.warn .weather-note { color: #e67e22; background: #e67e2218; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .metric-card {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 12px; padding: 18px 20px; text-align: center;
+      transition: border-color 0.3s;
+    }
+    .metric-card.loading { border-color: #4c9fff44; }
+    .m-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .m-value { font-size: 2rem; font-weight: 700; color: #fff; }
+    .m-sub   { font-size: 0.85rem; color: #aaa; margin-top: 4px; }
+
+    /* 計算中脈衝動畫 */
+    @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+    .pending { animation: pulse 1.4s ease-in-out infinite; color: #4c9fff !important; }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 20px; margin-bottom: 28px;
+    }
+    @media (max-width: 860px) { .content-grid { grid-template-columns: 1fr; } }
+
+    .map-wrapper {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid #2a2d3a; height: 560px;
+    }
+    .map-wrapper iframe { width:100%; height:100%; border:none; display:block; }
+
+    .score-panel {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 14px; padding: 24px 20px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .score-big { text-align: center; }
+    .score-big .score-num { font-size: 4rem; font-weight: 800; line-height: 1; }
+    .score-big .score-lbl { font-size: 1.1rem; margin-top: 6px; }
+    .score-divider { border:none; border-top: 1px solid #2a2d3a; }
+
+    .breakdown-list {
+      list-style: none; display: flex; flex-direction: column;
+      gap: 10px; overflow-y: auto; max-height: 340px;
+    }
+    .breakdown-item {
+      background: #0f1117; border-radius: 8px;
+      padding: 10px 12px; font-size: 0.85rem;
+    }
+    .breakdown-item .bi-name  { font-weight: 600; color: #ddd; }
+    .breakdown-item .bi-meta  { color: #888; margin-top: 3px; }
+    .breakdown-item .bi-score { float: right; font-weight: 700; color: #4c9fff; font-size: 1rem; }
+
+    /* POI 載入指示 */
+    .poi-loading-bar {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 10px; padding: 14px 20px;
+      margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+      font-size: 0.9rem; color: #4c9fff;
+    }
+    .mini-spinner {
+      width: 18px; height: 18px;
+      border: 2px solid #2a2d3a; border-top-color: #4c9fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .table-section {
+      background: #1a1d27; border: 1px solid #2a2d3a;
+      border-radius: 14px; padding: 20px 24px;
+    }
+    .table-section h2 { font-size: 1rem; margin-bottom: 14px; color: #ccc; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      text-align: left; padding: 8px 12px; color: #888;
+      border-bottom: 1px solid #2a2d3a; font-weight: 600;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    td { padding: 9px 12px; border-bottom: 1px solid #1f2230; color: #ccc; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #20243a; }
+    tr.poi-selected td { background: #1a2a3a; }
+    .poi-map-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; font-size: 0.78rem; font-weight: 600;
+      background: #1a3a6a; color: #4c9fff;
+      border-radius: 6px; text-decoration: none; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .poi-map-btn:hover { background: #1a4d8a; }
+    .poi-locate-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; font-size: 0.78rem; font-weight: 600;
+      background: #1a2d1a; color: #4caf50;
+      border-radius: 6px; border: none; cursor: pointer; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .poi-locate-btn:hover { background: #1a3d1a; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>🌙 夜安導航</h1>
+    <a href="/">← 重新查詢</a>
+  </nav>
+
+  {% if error %}
+  <div class="error-box">
+    ⚠️ {{ error }}
+    <br/><br/>
+    <a href="/" style="color:#4c9fff;">← 返回首頁重試</a>
+  </div>
+
+  {% else %}
+
+  <!-- 地址列 -->
+  <div class="addr-bar">
+    <span>🏠 起點：<span>{{ origin_name[:60] }}{% if origin_name|length > 60 %}...{% endif %}</span></span>
+    <span>→</span>
+    <span>🎯 終點：<span>{{ dest_name[:60] }}{% if dest_name|length > 60 %}...{% endif %}</span></span>
+    <span style="color:#444">｜ 搜尋半徑 {{ radius }} 公尺</span>
+  </div>
+
+  <!-- POI 計算中提示（JS 隱藏後消失） -->
+  <div class="poi-loading-bar" id="poi-loading-bar">
+    <div class="mini-spinner"></div>
+    <span id="poi-loading-text">正在搜尋周邊安全設施並計算步行時間…</span>
+  </div>
+
+  <!-- 指標列 -->
+  <div class="metrics">
+    <div class="metric-card loading" id="card-score">
+      <div class="m-label">夜間安全指數</div>
+      <div class="m-value pending" id="metric-score">—</div>
+      <div class="m-sub pending" id="metric-label">計算中</div>
+    </div>
+
+    {% if route_info %}
+    <div class="metric-card" id="card-walk">
+      <div class="m-label">步行至終點</div>
+      <div class="m-value">{{ route_info.duration_min }}</div>
+      <div class="m-sub">分鐘｜{{ route_info.distance_m }} 公尺</div>
+    </div>
+    {% else %}
+    <div class="metric-card" id="card-walk">
+      <div class="m-label">步行至終點</div>
+      <div class="m-value" style="font-size:1.2rem;color:#888;">無法計算</div>
+    </div>
+    {% endif %}
+
+    <div class="metric-card loading" id="card-pois">
+      <div class="m-label">周邊安全設施</div>
+      <div class="m-value pending" id="metric-pois">…</div>
+      <div class="m-sub">處</div>
+    </div>
+  </div>
+
+  <!-- 天氣卡片 -->
+  {% if weather %}
+  <div class="weather-card{% if weather.warn %} warn{% endif %}">
+    <div class="weather-icon">
+      <img
+        src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+        alt="{{ weather.desc }}"
+        width="48" height="48"
+        style="vertical-align:middle"
+      />
+    </div>
+    <div class="weather-main">
+      <div class="weather-desc">{{ weather.desc }}　{{ weather.temp }}°C</div>
+      <div class="weather-meta">
+        💧 濕度 {{ weather.humidity }}%
+        💨 風速 {{ weather.wind_speed }} m/s
+        👁 能見度 {{ weather.visibility }} km
+      </div>
+    </div>
+    <div class="weather-note">{{ weather.safety_note }}</div>
+  </div>
+  {% endif %}
+
+  <!-- 路線卡片 -->
+  {% if routes %}
+  <div class="selected-route-bar" id="selected-route-bar"></div>
+  <div class="routes-grid" id="routes-grid">
+    {% set route_colors = ["#2980b9", "#e67e22", "#27ae60"] %}
+    {% set route_labels = ["推薦路線", "替代路線 2", "替代路線 3"] %}
+    {% for route in routes %}
+    {% set idx = route.index %}
+    <div class="route-card" id="route-card-{{ idx }}" data-idx="{{ idx }}"
+         data-duration="{{ route.duration_min }}" data-distance="{{ route.distance_m }}"
+         data-label="{{ route_labels[idx] if idx < route_labels|length else '路線 ' ~ (idx+1) }}">
+      <div class="route-card-header">
+        <span style="color: {{ route_colors[idx] if idx < route_colors|length else '#888' }}">
+          {{ route_labels[idx] if idx < route_labels|length else '路線 ' ~ (idx+1) }}
+        </span>
+        <div class="route-badges">
+          <span class="route-badge-selected">▶ 選擇中</span>
+          <span class="route-badge">⭐ 最佳</span>
+        </div>
+      </div>
+      <div class="route-card-meta">
+        🚶 {{ route.duration_min }} 分鐘 ｜ 📏 {{ route.distance_m }} 公尺
+      </div>
+      <div class="route-card-safety pending" id="route-safety-{{ idx }}">安全分：計算中…</div>
+      <a
+        class="gmaps-btn"
+        href="{{ routes_gmaps[idx] }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="margin-top:4px; justify-content:center;"
+        onclick="event.stopPropagation()"
+      >
+        🗺 Google Maps 導航
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- 地圖 + 評分側欄 -->
+  <div class="content-grid">
+    <div class="map-wrapper">
+      <iframe id="map-iframe" src="/map" title="安全導航地圖（Leaflet）" allowfullscreen></iframe>
+    </div>
+
+    <div class="score-panel">
+      <div class="score-big">
+        <div class="score-num pending" id="score-num" style="color:#888">—</div>
+        <div class="score-lbl pending" id="score-lbl" style="color:#888">搜尋設施中…</div>
+        <div style="font-size:0.8rem;color:#666;margin-top:4px;">滿分 100</div>
+      </div>
+      <hr class="score-divider"/>
+      <div style="font-size:0.8rem;color:#888;text-transform:uppercase;letter-spacing:0.06em;">加分明細</div>
+      <ul class="breakdown-list" id="breakdown-list">
+        <li style="color:#555;font-size:0.85rem;padding:8px 0">⏳ 計算中，請稍候…</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 設施清單（JS 填入） -->
+  <div class="table-section" id="table-section" style="display:none">
+    <h2>📋 周邊安全設施清單 <span style="font-size:0.75rem;color:#666;font-weight:400">點擊列可在地圖定位</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>設施名稱</th><th>類型</th><th>步行時間</th><th>距離（公尺）</th><th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="poi-tbody"></tbody>
+    </table>
+  </div>
+
+  {% endif %}
+
+  <p style="text-align:center;color:#333;font-size:0.75rem;margin-top:32px;">
+    資料來源：OpenStreetMap / Nominatim / OSRM / Overpass API　｜　地圖：Folium + Leaflet
+  </p>
+
+  {% if not error %}
+  <script>
+    const JOB_ID   = {{ job_id | tojson }};
+    const POLL_MS  = 2000;
+    let   pollTimer   = null;
+    let   selectedIdx = 0;   // 目前選擇的路線 index
+
+    // ── 路線資料（供 click handler 使用）────────────────────────────────────
+    const ROUTES_DATA = {{ routes | tojson }};
+
+    // ── 選擇路線 ─────────────────────────────────────────────────────────────
+    function selectRoute(idx) {
+      selectedIdx = idx;
+      const card = document.getElementById(`route-card-${idx}`);
+      if (!card) return;
+
+      // 更新卡片選取狀態
+      document.querySelectorAll(".route-card").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+
+      // 更新指標卡「步行至終點」
+      const route = ROUTES_DATA.find(r => r.index === idx);
+      if (route) {
+        const valEl = document.querySelector("#card-walk .m-value");
+        const subEl = document.querySelector("#card-walk .m-sub");
+        if (valEl) valEl.textContent = route.duration_min;
+        if (subEl) subEl.textContent = `分鐘｜${route.distance_m} 公尺`;
+      }
+
+      // 更新提示列
+      const bar = document.getElementById("selected-route-bar");
+      if (bar) {
+        bar.textContent = `▶ 目前選擇：${card.dataset.label}（${card.dataset.duration} 分鐘｜${card.dataset.distance} 公尺）`;
+        bar.style.display = "block";
+      }
+
+      // 刷新地圖（地圖是靜態 Folium，無法動態高亮；reload 顯示最新狀態即可）
+      // 若 POI 已載入，地圖已反映 best_route；選擇操作不重新載入以避免閃爍
+    }
+
+    // ── 綁定卡片點擊 ──────────────────────────────────────────────────────────
+    document.querySelectorAll(".route-card").forEach(card => {
+      card.addEventListener("click", () => {
+        selectRoute(parseInt(card.dataset.idx, 10));
+      });
+    });
+
+    // 預設選第一張
+    selectRoute(0);
+
+    async function pollPois() {
+      try {
+        const resp = await fetch(`/api/pois/${JOB_ID}`);
+        if (!resp.ok) { stopPoll("error"); return; }
+        const data = await resp.json();
+
+        if (data.status === "pending") return;   // 繼續等
+        stopPoll(data.status);
+
+        if (data.status === "error") {
+          document.getElementById("poi-loading-text").textContent =
+            "⚠️ 設施搜尋失敗：" + (data.message || "未知錯誤");
+          return;
+        }
+
+        // ── 更新指標 ───────────────────────────────────────────────────────
+        const s = data.safety;
+        document.getElementById("metric-score").textContent   = s.score;
+        document.getElementById("metric-score").style.color   = s.color;
+        document.getElementById("metric-score").classList.remove("pending");
+        document.getElementById("metric-label").textContent   = s.label;
+        document.getElementById("metric-label").style.color   = s.color;
+        document.getElementById("metric-label").classList.remove("pending");
+        document.getElementById("card-score").classList.remove("loading");
+
+        document.getElementById("metric-pois").textContent = data.poi_count;
+        document.getElementById("metric-pois").classList.remove("pending");
+        document.getElementById("card-pois").classList.remove("loading");
+
+        // ── 更新評分側欄 ────────────────────────────────────────────────────
+        document.getElementById("score-num").textContent = s.score;
+        document.getElementById("score-num").style.color = s.color;
+        document.getElementById("score-num").classList.remove("pending");
+        document.getElementById("score-lbl").textContent = s.label;
+        document.getElementById("score-lbl").style.color = s.color;
+        document.getElementById("score-lbl").classList.remove("pending");
+
+        const list = document.getElementById("breakdown-list");
+        list.innerHTML = "";
+        if (s.breakdown && s.breakdown.length > 0) {
+          s.breakdown.forEach(item => {
+            const li = document.createElement("li");
+            li.className = "breakdown-item";
+            const isRisk   = item.is_risk;
+            const scoreStr = isRisk ? `${item.score}` : `＋${item.score}`;
+            const scoreClr = isRisk ? "#e74c3c" : "#4c9fff";
+            const icon     = isRisk ? "⚠️" : "✅";
+            li.innerHTML = `
+              <span class="bi-score" style="color:${scoreClr}">${scoreStr}</span>
+              <div class="bi-name">${icon} ${item.type} ${item.name}</div>
+              <div class="bi-meta">🚶 ${item.walk_min} 分鐘步行</div>
+            `;
+            list.appendChild(li);
+          });
+        } else {
+          list.innerHTML = '<li style="color:#666;font-size:.85rem">15 分鐘內無符合設施</li>';
+        }
+
+        // ── 設施清單表格 ────────────────────────────────────────────────────
+        const tbody = document.getElementById("poi-tbody");
+        tbody.innerHTML = "";
+        data.enriched.forEach(poi => {
+          const tr = document.createElement("tr");
+          tr.style.cursor = "pointer";
+
+          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${poi.lat},${poi.lon}`;
+
+          tr.innerHTML = `
+            <td>${poi.name}</td>
+            <td>${poi.label}</td>
+            <td>${poi.walk_min != null ? poi.walk_min + " 分鐘" : "N/A"}</td>
+            <td>${poi.distance != null ? poi.distance : "N/A"}</td>
+            <td style="white-space:nowrap;display:flex;gap:6px;align-items:center">
+              <button class="poi-locate-btn" title="在地圖上定位">📍 地圖</button>
+              <a class="poi-map-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer"
+                 onclick="event.stopPropagation()">🗺 導航</a>
+            </td>
+          `;
+
+          // 整行點擊 or 📍 按鈕 → flyTo
+          function flyToPoi() {
+            document.querySelectorAll("#poi-tbody tr").forEach(r => r.classList.remove("poi-selected"));
+            tr.classList.add("poi-selected");
+            const iframe = document.getElementById("map-iframe");
+            iframe.contentWindow.postMessage({ type: "flyTo", lat: poi.lat, lon: poi.lon }, "*");
+            // 捲動到地圖
+            document.querySelector(".map-wrapper").scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+
+          tr.addEventListener("click", flyToPoi);
+          tr.querySelector(".poi-locate-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            flyToPoi();
+          });
+
+          tbody.appendChild(tr);
+        });
+        if (data.poi_count > 0) {
+          document.getElementById("table-section").style.display = "block";
+        }
+
+        // ── 更新路線卡片安全分 + 標記最佳路線 ─────────────────────────────
+        if (data.route_scores) {
+          data.route_scores.forEach(rs => {
+            const safetyEl = document.getElementById(`route-safety-${rs.index}`);
+            if (safetyEl) {
+              safetyEl.textContent = `安全加成：＋${rs.safety_bonus}　綜合分：${rs.total}`;
+              safetyEl.classList.remove("pending");
+              safetyEl.classList.add("loaded");
+            }
+          });
+        }
+        const bestIdx = data.best_route_idx ?? 0;
+        document.querySelectorAll(".route-card").forEach(card => {
+          card.classList.remove("best-route");
+        });
+        const bestCard = document.getElementById(`route-card-${bestIdx}`);
+        if (bestCard) bestCard.classList.add("best-route");
+
+        // 若用戶沒有手動選過（仍在預設 0），自動切換到最佳路線
+        if (selectedIdx === 0 && bestIdx !== 0) {
+          selectRoute(bestIdx);
+        }
+
+        // ── 刷新地圖（POI 已加入）──────────────────────────────────────────
+        const iframe = document.getElementById("map-iframe");
+        iframe.src = "/map?t=" + Date.now();   // 加時間戳強制刷新
+
+        // ── 隱藏載入列 ─────────────────────────────────────────────────────
+        document.getElementById("poi-loading-bar").style.display = "none";
+
+      } catch (e) {
+        console.error("poll error", e);
+      }
+    }
+
+    function stopPoll(status) {
+      clearInterval(pollTimer);
+      if (status !== "done") {
+        document.getElementById("poi-loading-bar").style.display = "none";
+      }
+    }
+
+    // 頁面載入後開始輪詢
+    pollTimer = setInterval(pollPois, POLL_MS);
+  </script>
+  {% endif %}
+
+</body>
+</html>
